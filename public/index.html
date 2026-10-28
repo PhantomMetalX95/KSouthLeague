@@ -366,17 +366,32 @@ footer a{color:#fff;margin-right:16px;font-weight:700}
 header.pb.pbp img.tbadge{box-sizing:border-box;width:auto;height:clamp(120px,16vw,190px);max-width:40vw;object-fit:contain}
 header.pb.pbp.th-baraka img.tbadge{aspect-ratio:1;padding:16px}
 @media(min-width:701px){.pb.pbp{min-height:300px}.pb.pbp.pbp:has(.tbadge) .w{padding-right:clamp(170px,24vw,260px)}}
+/* news photos */
+.n .im.ph{height:auto;aspect-ratio:16/9;background:#0a1233 center/cover no-repeat;font-size:0}
+.n.big .im.ph{height:100%;aspect-ratio:auto;min-height:230px}
+.ahero{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin:0 0 24px}
+.imgp img{width:100%;max-width:360px;border-radius:10px;display:block;margin-top:6px}
+/* team of the week */
+.tpitch{background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 44px,transparent 44px 88px),linear-gradient(#128044,#0c5f31);border:3px solid rgba(255,255,255,.55);border-radius:16px;padding:24px 6px;display:grid;gap:18px;margin-top:8px}
+.tpitch .r{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tj{display:grid;justify-items:center;gap:2px;width:96px;text-align:center;color:#fff}
+.tj svg{width:54px;height:49px}.tj .nm{font-weight:800;font-size:14px;line-height:1.1}.tj small{font-size:11px;opacity:.9}
+.tj .pc{font:900 16px "Big Shoulders Display",sans-serif;background:var(--org);padding:1px 9px;border-radius:99px;margin-top:2px}
+.bpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bp{display:grid;justify-items:center;gap:2px;padding:12px 8px;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;text-align:center}
+.bp svg{width:40px;height:36px}.bp small{color:var(--mut);font-size:12px}
+.bp.on{border-color:var(--org);box-shadow:0 0 0 2px var(--org) inset}
 </style>
 </head>
 <body>
 <div class="ann" id="ann" hidden></div>
 <nav><div class="w">
   <a class="brand" href="#/" aria-label="K South League home"><span class="logo" role="img" aria-label="K South League crest"></span><span>K SOUTH LEAGUE</span></a>
-  <ul id="nv"><li><a href="#/matches" data-r="matches">Matches</a></li><li><a href="#/gameweeks" data-r="gameweeks">Gameweeks</a></li><li><a href="#/table" data-r="table">Table</a></li><li><a href="#/stats" data-r="stats">Stats</a></li><li><a href="#/news" data-r="news">News</a></li><li><a href="#/teams" data-r="teams">Teams</a></li><li><a href="#/glory" data-r="glory">Glory</a></li><li><a href="#/champions" data-r="champions">Champions League</a></li><li><a href="#/fantasy" data-r="fantasy">Fantasy</a></li></ul>
+  <ul id="nv"><li><a href="#/matches" data-r="matches">Matches</a></li><li><a href="#/gameweeks" data-r="gameweeks">Gameweeks</a></li><li><a href="#/table" data-r="table">Table</a></li><li><a href="#/stats" data-r="stats">Stats</a></li><li><a href="#/news" data-r="news">News</a></li><li><a href="#/teams" data-r="teams">Teams</a></li><li><a href="#/glory" data-r="glory">Glory</a></li><li><a href="#/champions" data-r="champions">Champions League</a></li><li><a href="#/fantasy" data-r="fantasy">Fantasy</a></li><li><a href="#/totw" data-r="totw">Team of the Week</a></li></ul>
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
-<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div></footer>
+<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div></footer>
 
 <script>
 /* ===== Starter data: only used in demo mode (when there is no backend). With the backend running, everything comes from Turso. ===== */
@@ -464,7 +479,7 @@ function statsInit(){document.querySelectorAll("[data-sv]").forEach(b=>b.onclick
 
 const banner=(g,h,p,crumb,bg,cls="",extra="")=>`<header class="pb ${cls}" data-g="${esc(g)}" ${bg?`style="background:${esc(bg)}"`:""}>${extra}<svg class="pitch" viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="6" fill="#fff"/><path d="M0 200h400"/></svg><div class="w">${crumb?`<div class="crumb">${crumb}</div>`:""}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:""}</div></header>`;
 const ribbon=()=>D.site.ribbon?`<div style="overflow:hidden"><div class="ribbon" aria-hidden="true"><div>${`<span>${esc(D.site.ribbon)}</span>`.repeat(16)}</div></div></div>`:"";
-const ncard=(n,big)=>`<a class="n ${big?"big":""}" href="#/news/${esc(n.id)}" style="--c:${esc(n.color||"#0d1a4a")}"><div class="im">${esc(n.tag)}</div><div class="bd"><span class="tag">${esc(n.tag)}</span><span class="dt">${fmtLong(n.date)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></a>`;
+const ncard=(n,big)=>`<a class="n ${big?"big":""}" href="#/news/${esc(n.id)}" style="--c:${esc(n.color||"#0d1a4a")}">${n.image?`<div class="im ph" role="img" aria-label="${esc(n.title)}" style="background-image:url(${esc(n.image)})"></div>`:`<div class="im">${esc(n.tag)}</div>`}<div class="bd"><span class="tag">${esc(n.tag)}</span><span class="dt">${fmtLong(n.date)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></a>`;
 const tableHTML=(S,q=2)=>`<div class="ts"><table><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody>${S.map((s,i)=>`<tr class="${i<q?"top":""}" data-go="#/team/${esc(s.t.id)}"><td>${i+1}</td><td><div class="tm">${crest(s.t)}${esc(s.t.name)}</div></td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.ga}</td><td>${gd(s)}</td><td class="p">${s.pts}</td><td><span class="f">${s.f.slice(-5).map(r=>`<i class="${r}" title="${r}"></i>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>`;
 const count=id=>D.players.filter(p=>p.team===id).length;
 const teamCard=t=>`<a class="tc ${t.theme?"th-"+esc(t.theme):""}" href="#/team/${esc(t.id)}" style="--c:${esc(t.c)}" data-s="${esc(t.short)}">${t.badge?`<img class="cb" src="${esc(t.badge)}" alt="">`:`<span class="cr">${esc((t.short||"?")[0])}</span>`}<div><h3>${esc(t.name)}</h3><small>${count(t.id)?count(t.id)+" players":"View team"}</small></div></a>`;
@@ -719,11 +734,11 @@ home(){const up=upcoming(),nd=up[0]?.date,S=standings(),pr=D.site.promo;
 <main class="w"><section><div class="hd"><h2>Top of the table</h2><a href="#/table">Full table</a></div>${tableHTML(S.slice(0,3))}</section>
 <section><div class="hd"><h2>Latest news</h2><a href="#/news">All news</a></div><div class="news">${newsList().slice(0,3).map(n=>ncard(n)).join("")||'<p class="hint">No news yet.</p>'}</div></section>
 ${pr&&pr.on?`<div class="promo"><div><h2>${esc(pr.title)}</h2><p>${esc(pr.text)}</p><a class="btn" href="${esc(pr.link)}">${esc(pr.label)}</a></div><aside>${esc(pr.big)}</aside></div>`:""}
-<section><div class="hd"><h2>Teams</h2><a href="#/teams">All teams</a></div><div class="teams">${teams().map(teamCard).join("")}</div></section></main>`},
+${twHome()}<section><div class="hd"><h2>Teams</h2><a href="#/teams">All teams</a></div><div class="teams">${teams().map(teamCard).join("")}</div></section></main>`},
 matches(){return banner("MD","Matches","Every fixture and result, newest first.")+`<main class="w"><section><div class="tabs"><button role="tab" data-v="fx" aria-selected="${MV==="fx"}">Fixtures</button><button role="tab" data-v="rs" aria-selected="${MV==="rs"}">Results</button><select id="tf" aria-label="Filter by team"><option value="">All teams</option>${teams().map(t=>`<option value="${esc(t.id)}" ${MF===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div><div class="list" id="ml"></div></section></main>`},
 table(){return banner("PTS","Table","Three points for a win, one for a draw. Tap a team to open it.")+`<main class="w"><section><div class="cols"><div>${tableHTML(standings())}<p class="key">Orange marker: top two.</p></div><div>${lbCard("Top scorers",topP("g"))}<p style="margin-top:12px"><a class="btn o" href="#/stats">All stats</a></p></div></div></section></main>`},
 news(){const a=newsList();return banner("NEWS","News","Reports, notices and league updates.")+`<main class="w"><section><div class="news">${a.length?ncard(a[0],true)+a.slice(1).map(n=>ncard(n)).join(""):'<p class="hint">No news yet.</p>'}</div></section></main>`},
-article(id){const n=D.news.find(x=>x.id===id);if(!n)return P.news();return `<div class="pb" data-g="${esc(n.tag)}" style="background:${esc(n.color||"#0d1a4a")}"><div class="w"><div class="crumb" style="color:#fff"><a href="#/news">News</a> / ${esc(n.tag)}</div></div></div><article class="art"><span class="tag">${esc(n.tag)}</span><span class="dt">${fmtLong(n.date)}</span><h1>${esc(n.title)}</h1>${String(n.body||"").split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("")}<p><a class="btn o" href="#/news">All news</a></p></article>`},
+article(id){const n=D.news.find(x=>x.id===id);if(!n)return P.news();return `<div class="pb" data-g="${esc(n.tag)}" style="background:${esc(n.color||"#0d1a4a")}"><div class="w"><div class="crumb" style="color:#fff"><a href="#/news">News</a> / ${esc(n.tag)}</div></div></div><article class="art"><span class="tag">${esc(n.tag)}</span><span class="dt">${fmtLong(n.date)}</span><h1>${esc(n.title)}</h1>${n.image?`<img class="ahero" src="${esc(n.image)}" alt="${esc(n.title)}">`:""}${String(n.body||"").split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("")}<p><a class="btn o" href="#/news">All news</a></p></article>`},
 teams(){return banner("CLUBS","Teams","Six clubs. One trophy.")+`<main class="w"><section><div class="teams">${teams().map(teamCard).join("")}</div></section></main>`},
 team(id){const t=D.teams.find(x=>x.id===id);if(!t)return P.teams();const S=standings(),s=S.find(x=>x.t.id===id),mine=f=>f.home===id||f.away===id,tsx=teamRows().find(x=>x.id===id)||{};
  const sub=[t.bio,t.manager?"Manager: "+t.manager:"",t.ground?"Home ground: "+t.ground:""].filter(Boolean).join(" ")||("Position "+(S.indexOf(s)+1)+" in the table.");
@@ -761,7 +776,7 @@ down(){return banner("OFFLINE","Back shortly","The league site can't reach its d
 admin(){const head=banner("ADMIN","Admin","Add fixtures, enter scores, write news, update teams and build squads.");
  if(MODE!=="live")return head+`<main class="w"><section><div class="empty">${MODE==="demo"?"Admin needs the live backend and its password. This preview has no database, so nothing can be edited here.":"Admin is unavailable while the site can't reach its database."}</div></section></main>`;
  if(!canEdit())return head+`<main class="w"><section><form class="ed" id="lf" style="max-width:420px" onsubmit="return false"><b>Sign in</b><label>Admin password<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn" id="li">Sign in</button><p class="msg" id="a-msg"></p></form></section></main>`;
- return head+`<main class="w"><section><div class="tabs" id="at">${[["fixtures","Fixtures"],["news","News"],["teams","Teams"],["players","Players"],["stats","Match stats"],["glory","Glory"],["cl","Champions League"],["fan","Fantasy"],["site","Banners"]].map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${AT===k}">${l}</button>`).join("")}${MODE==="live"?'<button id="so" style="margin-left:auto;border-color:var(--line)">Sign out</button>':""}</div><div id="ad"></div></section></main>`}
+ return head+`<main class="w"><section><div class="tabs" id="at">${[["fixtures","Fixtures"],["news","News"],["teams","Teams"],["players","Players"],["stats","Match stats"],["glory","Glory"],["cl","Champions League"],["fan","Fantasy"],["totw","Team of the Week"],["site","Banners"]].map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${AT===k}">${l}</button>`).join("")}${MODE==="live"?'<button id="so" style="margin-left:auto;border-color:var(--line)">Sign out</button>':""}</div><div id="ad"></div></section></main>`}
 };
 
 
@@ -779,13 +794,13 @@ function player(id){const p=D.players.find(x=>x.id===id);if(!p)return P.teams();
 /* ---------- admin ---------- */
 const teamOpts=()=>teams().map(t=>[t.id,t.name]);
 const sel=(k,o,x)=>`<select data-k="${k}">${o.map(([i,n])=>`<option value="${esc(i)}" ${x===i?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
-const fld=([k,l,t,o],v)=>{const x=v[k]??"";return `<label>${l}${t==="team"?sel(k,teamOpts(),x):t==="teamx"?sel(k,[["","Other (type the name below)"],...teamOpts()],x):t==="team0"?sel(k,[["","To be confirmed"],...teamOpts()],x):t==="sel"?sel(k,o,x):t==="area"?`<textarea data-k="${k}">${esc(x)}</textarea>`:`<input data-k="${k}" type="${t==="num"?"number":t}" ${t==="num"?'min="0" max="${o||99}" step="1"':""} value="${esc(x)}">`}</label>`};
+const fld=([k,l,t,o],v)=>{const x=v[k]??"";return `<label>${l}${t==="team"?sel(k,teamOpts(),x):t==="teamx"?sel(k,[["","Other (type the name below)"],...teamOpts()],x):t==="team0"?sel(k,[["","To be confirmed"],...teamOpts()],x):t==="sel"?sel(k,o,x):t==="img"?imgFld(k,x):t==="area"?`<textarea data-k="${k}">${esc(x)}</textarea>`:`<input data-k="${k}" type="${t==="num"?"number":t}" ${t==="num"?'min="0" max="${o||99}" step="1"':""} value="${esc(x)}">`}</label>`};
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const FORMS={
  fixtures:{col:"fixtures",one:"fixture",f:[["home","Home team","team"],["away","Away team","team"],["date","Date","date"],["time","Kick-off","time"],["venue","Venue","text"],["week","Gameweek (optional, blank = worked out from the date)","num"],["hg","Home goals (blank until played)","num"],["ag","Away goals","num"]],
   def:()=>({time:"09:00",venue:V,home:teams()[0]?.id,away:teams()[1]?.id}),src:()=>[...D.fixtures].sort(byTime).reverse(),lab:f=>`GW${weekOf(f)}  ${T(f.home).short} ${played(f)?f.hg+"-"+f.ag:"v"} ${T(f.away).short} (${fmtDay(f.date)})`,
   chk:v=>!v.date?"Pick a date.":!v.home||!v.away||v.home===v.away?"Pick two different teams.":(v.hg===null)!==(v.ag===null)?"Fill in both scores or neither.":"",id:v=>rid("f")},
- news:{col:"news",one:"article",f:[["title","Title","text"],["tag","Tag (e.g. Report, Notice)","text"],["date","Date","date"],["color","Colour","color"],["summary","Summary (one or two lines)","text"],["body","Article (leave a blank line between paragraphs)","area"]],
+ news:{col:"news",one:"article",f:[["title","Title","text"],["tag","Tag (e.g. Report, Notice)","text"],["date","Date","date"],["color","Colour","color"],["image","Photo (optional)","img"],["summary","Summary (one or two lines)","text"],["body","Article (leave a blank line between paragraphs)","area"]],
   def:()=>({tag:"News",color:"#ff5a1f",date:new Date().toISOString().slice(0,10)}),src:newsList,lab:n=>n.title,chk:v=>v.title?"":"Add a title.",id:v=>(v.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"post")+"-"+Date.now().toString(36).slice(-4)},
  teams:{col:"teams",one:"team",f:[["name","Team name","text"],["short","Short name (3 letters)","text"],["c","Colour","color"],["manager","Manager","text"],["ground","Home ground","text"],["ord","Table order (0 first)","num"],["badge","Badge image (URL or /badges/name.png)","text"],["icon","Small icon for tables (optional)","text"],["theme","Card style","sel",[["","Standard"],["civo","Civo: black and gold"],["avenue","2nd Avenue: black and white"],["baraka","Baraka: gold and black"],["samba","Samba Boys: monochrome"],["elland","Elland: red and gold"],["mandem","Mandem: street black"]]],["bio","About the team","area"]],
   def:()=>({c:"#1971c2",ground:V,ord:D.teams.length}),src:teams,lab:t=>t.name,chk:v=>!v.name?"Add a team name.":!v.short?"Add a short name.":"",id:v=>rid("t")},
@@ -801,6 +816,7 @@ FORMS.cl={col:"cl",one:"match",f:[["stage","Stage","sel",STAGES.map(s=>[s,s])],[
 function adminTab(){const k=AT,A=$("#ad");
  if(k==="stats"){msheet();return}
  if(k==="fan"){fanAdmin();return}
+ if(k==="totw"){twAdmin();return}
  if(k==="site"){const s=D.site,a=s.ann||{},p=s.promo||{};
   A.innerHTML=`<div class="ed" style="max-width:640px"><b>Announcement bar</b><label>Text<input id="s-at" value="${esc(a.text)}"></label><div class="g2"><label>Link<input id="s-al" value="${esc(a.link)}"></label><label>Button text<input id="s-ab" value="${esc(a.label)}"></label></div><label class="row"><input type="checkbox" id="s-ao" ${a.on?"checked":""} style="width:auto"> Show the bar</label>
   <b>Home page promo</b><label>Title<input id="s-pt" value="${esc(p.title)}"></label><label>Text<input id="s-px" value="${esc(p.text)}"></label><div class="g2"><label>Link<input id="s-pl" value="${esc(p.link)}"></label><label>Button text<input id="s-pb" value="${esc(p.label)}"></label><label>Big label<input id="s-pg" value="${esc(p.big)}"></label></div><label class="row"><input type="checkbox" id="s-po" ${p.on?"checked":""} style="width:auto"> Show the promo</label>
@@ -810,7 +826,7 @@ function adminTab(){const k=AT,A=$("#ad");
  A.innerHTML=`<div class="cols"><form class="ed" id="ef" onsubmit="return false"><b id="e-h"></b><div class="g2" id="e-f"></div><div class="row"><button class="btn" id="e-save">Save</button><button class="btn o" id="e-new" type="button">Clear form</button></div><p class="msg" id="a-msg"></p></form><div class="ed"><b>${{fixtures:"All fixtures",news:"All articles",teams:"All teams",players:"Squad",glory:"Past winners",cl:"All matches"}[k]}</b>${k==="players"?`<label>Team<select id="pt">${teams().map(t=>`<option value="${esc(t.id)}" ${PT===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></label>`:""}<div id="al"></div></div></div>`;
  $("#e-new").onclick=()=>edit(null);$("#e-save").onclick=save;if($("#pt"))$("#pt").onchange=e=>{PT=e.target.value;edit(null);adminList()};edit(null);adminList()}
 function edit(id){const F=FORMS[AT],v=id?(F.src().find(x=>x.id===id)||{}):F.def();EID=id;$("#e-h").textContent=(id?"Edit ":"New ")+F.one;
- $("#e-f").innerHTML=F.f.map(f=>fld(f,v)).join("");$("#e-f").querySelectorAll("textarea,[data-k=title],[data-k=summary],[data-k=name]").forEach(e=>e.parentNode.style.gridColumn="1/-1")}
+ $("#e-f").innerHTML=F.f.map(f=>fld(f,v)).join("");$("#e-f").querySelectorAll("textarea,[data-k=title],[data-k=summary],[data-k=name],[data-k=image]").forEach(e=>e.parentNode.style.gridColumn="1/-1");if(AT==="news")imgInit()}
 function adminList(){const L=$("#al");if(!L)return;const F=FORMS[AT];if(!F)return;const s=F.src();
  L.innerHTML=s.map(x=>`<div class="eli"><b>${esc(F.lab(x))}</b><button data-e="${esc(x.id)}">Edit</button>${AT==="teams"?"":`<button data-x="${esc(x.id)}">Delete</button>`}</div>`).join("")||`<p class="hint">Nothing here yet.</p>`;
  L.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(b.dataset.e));
@@ -837,9 +853,79 @@ function sheetBody(){const f=D.fixtures.find(x=>x.id===MS),B=$("#ms-b");if(!f){B
  $("#ms-save").onclick=()=>{const out=[];B.querySelectorAll(".sd").forEach(d=>d.querySelectorAll("tr[data-p]").forEach(tr=>{const g=k=>parseInt(tr.querySelector(`[data-s=${k}]`).value,10)||0,r={player:tr.dataset.p,team:d.dataset.t,played:tr.querySelector("[data-s=played]").checked?1:0,goals:g("goals"),assists:g("assists"),yellow:g("yellow"),red:g("red"),pen_missed:g("pen_missed")};if(r.played||r.goals||r.assists||r.yellow||r.red||r.pen_missed)out.push(r)}));
   run(async()=>{if(MODE==="live")await api("PUT","/match-stats/"+encodeURIComponent(f.id),{rows:out});D.stats=D.stats.filter(s=>s.fixture!==f.id).concat(out.map(r=>({...r,id:f.id+"_"+r.player,fixture:f.id})))},"Saved. Stats and clean sheets are updated.")}}
 
+/* ---------- news photos: league-style processing ---------- */
+const IMG={file:null};
+async function kslPhoto(file,o){
+ const bmp=await createImageBitmap(file),W=1000,H=563,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const s=Math.max(W/bmp.width,H/bmp.height),w=bmp.width*s,h=bmp.height*s;
+ if(o.style)x.filter="contrast(1.08) saturate(1.1)";x.drawImage(bmp,(W-w)/2,(H-h)/2,w,h);x.filter="none";
+ if(o.style){
+  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim(),org=v("--org")||"#ff5a1f",sky=v("--sky")||"#7fd4ff";
+  x.globalCompositeOperation="soft-light";x.globalAlpha=.5;x.fillStyle=o.color||org;x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation="source-over";
+  x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=22;for(let i=-H;i<W+H;i+=44){x.beginPath();x.moveTo(i,H);x.lineTo(i+H,0);x.stroke()}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(8,14,40,.3)");g.addColorStop(.45,"rgba(8,14,40,0)");g.addColorStop(1,"rgba(8,14,40,.88)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  try{const m=/url\(["']?(.*?)["']?\)/.exec(v("--logo"));if(m){const im=new Image();im.src=m[1];await im.decode();const lh=96,lw=lh*im.width/im.height;x.globalAlpha=.95;x.drawImage(im,W-lw-28,H-lh-34,lw,lh);x.globalAlpha=1}}catch(e){}
+  x.fillStyle=org;x.fillRect(0,H-12,W/3,12);x.fillStyle="#fff";x.fillRect(W/3,H-12,W/3,12);x.fillStyle=sky;x.fillRect(2*W/3,H-12,W/3+1,12)}
+ return c.toDataURL("image/jpeg",.78)}
+const imgFld=(k,x)=>`<input type="file" accept="image/*" id="img-file"><input type="hidden" data-k="${k}" value="${esc(x)}"><span class="imgp" id="img-prev">${x?`<img src="${esc(x)}" alt="Photo preview">`:""}</span><span class="row" style="align-items:center"><input type="checkbox" id="img-sty" checked style="width:auto"><span style="font-weight:400">Apply league style</span><button type="button" class="btn o" id="img-rm" style="padding:6px 14px">Remove photo</button></span>`;
+function imgInit(){IMG.file=null;const f=$("#img-file");if(!f)return;const hid=$("#e-f [data-k=image]"),prev=$("#img-prev"),sty=$("#img-sty"),col=$("#e-f [data-k=color]");
+ const draw=async()=>{if(!IMG.file)return;prev.textContent="Styling...";try{const u=await kslPhoto(IMG.file,{style:sty.checked,color:col&&col.value});hid.value=u;prev.innerHTML=`<img src="${u}" alt="Photo preview">`}catch(e){prev.textContent="Couldn't read that image."}};
+ f.onchange=()=>{IMG.file=f.files[0]||null;draw()};sty.onchange=draw;if(col)col.addEventListener("change",draw);
+ $("#img-rm").onclick=()=>{IMG.file=null;f.value="";hid.value="";prev.innerHTML=""}}
+
+/* ---------- team of the week ---------- */
+const TW={d:null,wk:null,sel:new Set(),selWk:null,msg:"",demo:{}},TWP=[["GK","Goalkeeper",1],["DEF","Defenders",2],["MID","Midfielders",3],["FWD","Forward",1]];
+async function tapi(m,p,b,tok){const r=await fetch("/api/totw"+p,{method:m,headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw Object.assign(new Error(j.error||"Request failed ("+r.status+")"),{status:r.status});return j}
+async function twLoad(){if(MODE==="live"){try{TW.d=await tapi("GET","",null,FAN.tok)}catch(e){TW.d=e.status===404?{off:true,weeks:{}}:{err:e.message,weeks:{}}}if(TW.d&&!TW.d.weeks)TW.d.weeks={}}
+ else{weeks().forEach(w=>{if(twPool(w.n).length&&!TW.demo[w.n])TW.demo[w.n]={open:true,voters:0,tally:{},mine:null}});TW.d={weeks:TW.demo,demo:true}}}
+const twPool=n=>{const ids=new Set(D.fixtures.filter(f=>weekOf(f)===n).map(f=>f.id)),o={};D.stats.filter(s=>ids.has(s.fixture)&&iPlayed(s)).forEach(s=>{const p=pl(s.player);if(p)o[p.id]={p,g:((o[p.id]||{}).g||0)+(s.goals||0)+(s.assists||0)}});return Object.values(o)};
+function twTeam(n,w){const pool=twPool(n),t=(w&&w.tally)||{},c=x=>t[x.p.id]||0,out=[];TWP.forEach(([pos,,k])=>pool.filter(x=>x.p.pos===pos).sort((a,b)=>c(b)-c(a)||b.g-a.g||a.p.name.localeCompare(b.p.name)).slice(0,k).forEach(x=>out.push({p:x.p,v:c(x)})));return out}
+const twJ=(x,tot)=>{const t=T(x.p.team);return `<a class="tj" href="#/player/${esc(x.p.id)}">${kit(t,x.p.num)}<span class="nm">${esc(x.p.name.split(" ").slice(-1)[0])}</span><small>${esc(t.short||t.name)}</small>${tot?`<span class="pc">${Math.round(x.v/tot*100)}%</span>`:""}</a>`};
+const twLineup=(n,w)=>{if(!(w.voters>0))return '<div class="empty">No votes were cast for this gameweek.</div>';const L=twTeam(n,w);return `<div class="tpitch">${["GK","DEF","MID","FWD"].map(pos=>`<div class="r">${L.filter(x=>x.p.pos===pos).map(x=>twJ(x,w.voters)).join("")}</div>`).join("")}</div><p class="key">Percentages show how many voters picked each player.</p>`};
+const twBallot=n=>{const pool=twPool(n);return TWP.map(([pos,lab,k])=>{const c=[...TW.sel].filter(id=>pl(id)&&pl(id).pos===pos).length;return `<div class="hd" style="margin-top:18px"><h2>${lab}</h2><span class="dt" style="margin:0 0 6px">${c} of ${k}</span></div><div class="bpl">${pool.filter(x=>x.p.pos===pos).sort((a,b)=>a.p.name.localeCompare(b.p.name)).map(x=>{const t=T(x.p.team),on=TW.sel.has(x.p.id);return `<button class="bp ${on?"on":""}" data-id="${esc(x.p.id)}" aria-pressed="${on}">${kit(t,x.p.num)}<b>${esc(x.p.name)}</b><small>${esc(t.name)}</small></button>`}).join("")||'<p class="hint">Nobody in this position played.</p>'}</div>`}).join("")};
+P.totw=()=>banner("TOTW","Team of the Week","Vote for the best seven of every gameweek. The most-voted players in each position make the team.")+`<main class="w"><section id="tw"></section></main>`;
+function twDraw(){const el=$("#tw");if(!el)return;const d=TW.d;
+ if(!d||d.off||d.err){el.innerHTML=`<div class="empty">${d&&d.err?"Voting can't load right now. Try again shortly.":"Team of the Week voting is coming soon."}</div>`;return}
+ const wk=weeks().filter(w=>twPool(w.n).length).map(w=>w.n);
+ if(!wk.length){el.innerHTML='<div class="empty">Team of the Week appears once match stats are in for a gameweek.</div>';return}
+ if(!wk.includes(TW.wk))TW.wk=[...wk].reverse().find(n=>d.weeks[n])||wk[wk.length-1];
+ const n=TW.wk,w=d.weeks[n],open=!!(w&&w.open);if(TW.selWk!==n){TW.sel=new Set((w&&w.mine)||[]);TW.selWk=n}
+ let h=`<div class="wkbar" role="navigation" aria-label="Gameweeks">${wk.map(x=>`<a href="#/totw" data-w="${x}" class="${x===n?"on":""}${d.weeks[x]&&!d.weeks[x].open?" done":""}">${x}</a>`).join("")}</div>`;
+ if(!w)h+=`<div class="empty">Voting for Gameweek ${n} hasn't opened yet.</div>`;
+ else if(open){h+=`<div class="hd"><h2>Gameweek ${n}: vote now</h2><span class="dt" style="margin:0 0 6px">${w.voters||0} vote${w.voters===1?"":"s"} so far</span></div><p class="hint" style="margin-bottom:6px">Pick 1 goalkeeper, 2 defenders, 3 midfielders and 1 forward from the players who played.</p>`+(d.demo?'<p class="hint">Preview only. Votes are not saved until the backend is connected.</p>':"")+(!d.demo&&!FAN.tok?'<p style="margin:14px 0">Sign in with Google to vote. It is the same account as Fantasy.</p><div id="tw-g"></div>':twBallot(n)+`<div class="row" style="margin-top:18px;align-items:center"><button class="btn" id="tw-send">${w.mine?"Update my vote":"Submit my vote"}</button><span>${TW.sel.size} of 7 picked</span></div>`)+`<p class="msg">${esc(TW.msg)}</p>`}
+ else h+=`<div class="hd"><h2>Team of the Week: Gameweek ${n}</h2><span class="dt" style="margin:0 0 6px">${w.voters||0} vote${w.voters===1?"":"s"}</span></div>`+twLineup(n,w);
+ el.innerHTML=h;if(open&&!d.demo&&!FAN.tok)twGoogle()}
+async function twGoogle(){const el=$("#tw-g");if(!el)return;try{if(!FAN.cfg)FAN.cfg=await fapi("GET","/config")}catch(e){el.textContent="Sign-in is unavailable right now.";return}
+ if(!FAN.cfg.googleClientId)return;
+ const go=()=>{google.accounts.id.initialize({client_id:FAN.cfg.googleClientId,callback:async r=>{try{const j=await fapi("POST","/login",{credential:r.credential});fanTok(j.token);await twLoad();twDraw()}catch(e){TW.msg=e.message;twDraw()}}});google.accounts.id.renderButton($("#tw-g"),{theme:"outline",size:"large"})};
+ if(window.google&&google.accounts)go();else{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=go;document.head.appendChild(s)}}
+async function twInit(){const el=$("#tw");if(!el)return;el.innerHTML='<p class="hint">Loading...</p>';await twLoad();twDraw();
+ el.onclick=async e=>{const b=e.target.closest("button,a[data-w]");if(!b)return;const y=scrollY;
+  if(b.dataset.w){e.preventDefault();TW.wk=+b.dataset.w;TW.msg=""}
+  else if(b.classList.contains("bp")){const id=b.dataset.id,p=pl(id),k=TWP.find(z=>z[0]===p.pos)[2];TW.msg="";
+   if(TW.sel.has(id))TW.sel.delete(id);else if([...TW.sel].filter(i=>pl(i).pos===p.pos).length<k)TW.sel.add(id);else TW.msg="Only "+k+" "+POSN[p.pos]+(k>1?"s":"")+" in the team. Tap one to swap it out."}
+  else if(b.id==="tw-send"){const n=TW.wk;
+   if(TW.sel.size!==7)TW.msg="Pick 7 players: 1 goalkeeper, 2 defenders, 3 midfielders and 1 forward.";
+   else{b.disabled=true;try{if(TW.d.demo){const w=TW.demo[n];(w.mine||[]).forEach(id=>w.tally[id]--);[...TW.sel].forEach(id=>w.tally[id]=(w.tally[id]||0)+1);if(!w.mine)w.voters++;w.mine=[...TW.sel]}
+     else{await tapi("POST","/"+n+"/vote",{picks:[...TW.sel]},FAN.tok);await twLoad()}TW.msg="Vote saved. Thank you!"}
+    catch(x){if(x.status===401)fanTok(null);TW.msg=x.status===401?"Please sign in again to vote.":x.message}}}
+  else return;twDraw();scrollTo(0,y)}}
+const twHome=()=>'<section id="tw-home" hidden></section>';
+async function twHomeInit(){const el=$("#tw-home");if(!el||MODE!=="live")return;await twLoad();const d=TW.d;if(!d||d.off||d.err)return;
+ const ks=Object.keys(d.weeks).map(Number),done=ks.filter(n=>d.weeks[n].open===false&&d.weeks[n].voters>0).sort((a,b)=>b-a),op=ks.filter(n=>d.weeks[n].open).sort((a,b)=>b-a);
+ if(!done.length&&!op.length||!$("#tw-home"))return;const n=done[0];
+ el.innerHTML=`<div class="hd"><h2>Team of the Week</h2><a href="#/totw">${op.length?"Vote for Gameweek "+op[0]:"All weeks"}</a></div>`+(n?`<p class="dt" style="margin:0 0 4px">Gameweek ${n}</p>`+twLineup(n,d.weeks[n]):`<p>Voting is open for Gameweek ${op[0]}. <a class="btn" href="#/totw">Cast your vote</a></p>`);el.hidden=false}
+function twAdmin(){const A=$("#ad");A.innerHTML='<div class="ed"><p class="hint">Loading...</p></div>';twLoad().then(()=>{const d=TW.d,ws=weeks().filter(w=>twPool(w.n).length).map(w=>w.n).reverse();
+ if(d.off||d.err){A.innerHTML=`<div class="ed"><div class="empty">${d.off?"The Team of the Week backend isn't installed yet.":esc(d.err)}</div></div>`;return}
+ A.innerHTML=`<div class="ed" style="max-width:640px"><b>Team of the Week</b><p class="hint">Open voting once a gameweek's match stats are in. Close it to publish the winning seven.</p>${ws.map(n=>{const w=d.weeks[n];return `<div class="eli"><b>Gameweek ${n} <span class="dt">${w?(w.open?"Voting open":"Closed")+" · "+(w.voters||0)+" votes":"Not opened"}</span></b><button data-n="${n}" data-o="${w&&w.open?0:1}">${w&&w.open?"Close & publish":w?"Reopen":"Open voting"}</button></div>`}).join("")||'<p class="hint">No gameweeks with match stats yet.</p>'}<p class="msg" id="a-msg"></p></div>`;
+ A.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>run(async()=>{await tapi("PUT","/"+b.dataset.n,{open:b.dataset.o==="1"},TOKEN);twAdmin()},"Saved."))})}
+
 /* ---------- router ---------- */
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function after(r){
+ if(r==="totw")twInit();
+ if(r==="home")twHomeInit();
  if(r==="fantasy")fanInit();
  if(r==="champions")clInit();
  if(r==="stats")statsInit();

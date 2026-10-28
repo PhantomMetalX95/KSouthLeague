@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { registerFantasy, googleVerifier } from "./fantasy.js";
+import { registerTotw, initTotw } from "./totw.js";
 import { init, readAll, clean, upsert, remove, saveSite, cascade, saveMatchStats, TABLES } from "./db.js";
 
 const app = express();
@@ -15,6 +16,7 @@ const WEAK = !PASS || PASS.length < 8 || PASS === "change-me-to-something-long";
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
 app.disable("x-powered-by");
+app.use("/api/news", express.json({ limit: "1mb" })); /* news posts can carry a photo */
 app.use(express.json({ limit: "100kb" }));
 
 /* --- admin auth: password -> signed 7-day token --- */
@@ -58,6 +60,9 @@ registerFantasy(app, {
   verify: process.env.GOOGLE_CLIENT_ID ? googleVerifier(process.env.GOOGLE_CLIENT_ID) : null,
 });
 
+/* --- team of the week voting (must stay above the generic /api/:table/:id routes) --- */
+registerTotw(app, { admin, secret: process.env.SESSION_SECRET || "" });
+
 /* --- admin writes --- */
 const okId = (id) => /^[A-Za-z0-9_-]{1,60}$/.test(id);
 app.put("/api/site", admin, async (req, res, next) => {
@@ -99,6 +104,7 @@ app.use((err, _req, res, _next) => {
 });
 
 await init();
+await initTotw();
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`K South League running on http://localhost:${port}`);

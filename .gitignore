@@ -1,3 +1,11 @@
 node_modules
 .env
 local.db*
+
+video/kokoro-env/
+*.dll
+
+video/kokoro-env/
+**/site-packages/
+__pycache__/
+*.pyc

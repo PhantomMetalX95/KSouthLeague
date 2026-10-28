@@ -12,7 +12,7 @@ export const POSITIONS = ["GK", "DEF", "MID", "FWD"];
 export const TABLES = {
   teams: { cols: { name: "s", short: "s", c: "s", manager: "s", ground: "s", bio: "s", ord: "i", badge: "s", theme: "s", icon: "s" }, req: ["name", "short"] },
   fixtures: { cols: { home: "s", away: "s", date: "s", time: "s", venue: "s", hg: "i?", ag: "i?", week: "i?" }, req: ["home", "away", "date"] },
-  news: { cols: { title: "s", tag: "s", date: "s", color: "s", summary: "s", body: "s" }, req: ["title"] },
+  news: { cols: { title: "s", tag: "s", date: "s", color: "s", summary: "s", body: "s", image: "s" }, req: ["title"] },
   players: { cols: { team: "s", name: "s", num: "i?", pos: "s", price: "p", photo: "s" }, req: ["team", "name", "pos"] },
   glory: { cols: { season: "s", champion: "s", champion_name: "s", runner_up: "s", top_scorer: "s", note: "s" }, req: ["season"] },
   cl: { cols: { stage: "s", home: "s", away: "s", date: "s", time: "s", venue: "s", hg: "i?", ag: "i?", ph: "i?", pa: "i?" }, req: ["stage"] },
@@ -24,7 +24,7 @@ export async function init() {
     [
       `CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY, name TEXT NOT NULL, short TEXT NOT NULL, c TEXT DEFAULT '#1971c2', manager TEXT DEFAULT '', ground TEXT DEFAULT '', bio TEXT DEFAULT '', ord INTEGER DEFAULT 0, badge TEXT DEFAULT '', theme TEXT DEFAULT '', icon TEXT DEFAULT '')`,
       `CREATE TABLE IF NOT EXISTS fixtures (id TEXT PRIMARY KEY, home TEXT NOT NULL, away TEXT NOT NULL, "date" TEXT NOT NULL, "time" TEXT DEFAULT '', venue TEXT DEFAULT '', hg INTEGER, ag INTEGER, week INTEGER)`,
-      `CREATE TABLE IF NOT EXISTS news (id TEXT PRIMARY KEY, title TEXT NOT NULL, tag TEXT DEFAULT 'News', "date" TEXT DEFAULT '', color TEXT DEFAULT '#ff5a1f', summary TEXT DEFAULT '', body TEXT DEFAULT '')`,
+      `CREATE TABLE IF NOT EXISTS news (id TEXT PRIMARY KEY, title TEXT NOT NULL, tag TEXT DEFAULT 'News', "date" TEXT DEFAULT '', color TEXT DEFAULT '#ff5a1f', summary TEXT DEFAULT '', body TEXT DEFAULT '', image TEXT DEFAULT '')`,
       `CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, team TEXT NOT NULL, name TEXT NOT NULL, num INTEGER, pos TEXT NOT NULL, price INTEGER DEFAULT 5000)`,
       `CREATE UNIQUE INDEX IF NOT EXISTS players_team_num ON players(team, num) WHERE num IS NOT NULL`,
       `CREATE TABLE IF NOT EXISTS stats (id TEXT PRIMARY KEY, fixture TEXT NOT NULL, team TEXT NOT NULL, player TEXT NOT NULL, played INTEGER DEFAULT 0, goals INTEGER DEFAULT 0, assists INTEGER DEFAULT 0, yellow INTEGER DEFAULT 0, red INTEGER DEFAULT 0, pen_missed INTEGER DEFAULT 0)`,
@@ -46,6 +46,8 @@ export async function init() {
   const pl = (await db.execute("PRAGMA table_info(players)")).rows.map((r) => r.name);
   if (!pl.includes("price")) await db.execute("ALTER TABLE players ADD COLUMN price INTEGER DEFAULT 5000");
   if (!pl.includes("photo")) await db.execute("ALTER TABLE players ADD COLUMN photo TEXT DEFAULT ''");
+  const nw = (await db.execute("PRAGMA table_info(news)")).rows.map((r) => r.name);
+  if (!nw.includes("image")) await db.execute("ALTER TABLE news ADD COLUMN image TEXT DEFAULT ''");
   const st = (await db.execute("PRAGMA table_info(stats)")).rows.map((r) => r.name);
   if (!st.includes("pen_missed")) await db.execute("ALTER TABLE stats ADD COLUMN pen_missed INTEGER DEFAULT 0");
 }
@@ -67,7 +69,7 @@ export function clean(table, body) {
   const row = {};
   for (const [col, kind] of Object.entries(spec.cols)) {
     const v = body[col];
-    if (kind === "s") row[col] = text(v, col === "body" ? 20000 : col === "bio" ? 2000 : 300).trim();
+    if (kind === "s") row[col] = text(v, col === "body" ? 20000 : col === "bio" ? 2000 : col === "image" ? 450000 : 300).trim();
     else if (kind === "p") row[col] = Number.isFinite(+v) ? Math.max(0, Math.min(100000, Math.trunc(+v))) : 5000;
     else if (kind === "i") row[col] = Number.isFinite(+v) ? Math.max(0, Math.min(999, Math.trunc(+v))) : 0;
     else row[col] = v === null || v === undefined || v === "" || !Number.isFinite(+v) ? null : Math.max(0, Math.min(999, Math.trunc(+v)));
@@ -79,6 +81,8 @@ export function clean(table, body) {
     if ((row.hg === null) !== (row.ag === null)) throw Object.assign(new Error("enter both scores or neither"), { status: 400 });
     if (row.week === 0) row.week = null;
   }
+  if (table === "news" && row.image && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(row.image) && !/^(https?:\/\/|\/)[^\s"'<>()]+$/.test(row.image))
+    throw Object.assign(new Error("photo must be an uploaded image or a link"), { status: 400 });
   if (table === "glory" && !row.champion && !row.champion_name) throw Object.assign(new Error("pick the champion team or type a name"), { status: 400 });
   if (table === "cl") {
     if (row.date && !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) throw Object.assign(new Error("date must be YYYY-MM-DD"), { status: 400 });
