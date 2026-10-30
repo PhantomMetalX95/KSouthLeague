@@ -290,11 +290,11 @@ th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th.srt{color:var(
 .bench{margin-top:12px;display:flex;gap:clamp(6px,3vw,34px);justify-content:center;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 8px 10px;position:relative}
 .bench>b{position:absolute;left:14px;top:8px;font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
 .jy{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:0;width:clamp(64px,17vw,92px);position:relative;color:inherit;padding:0}
-.jy svg{width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));border-radius:10px}
+.jy svg{width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));border-radius:10px}.jy .k3{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 4px rgba(0,0,0,.4));pointer-events:none;transition:transform .2s}.jy:hover .k3{transform:translateY(-2px) scale(1.04)}
 .jy .nm{background:#fff;color:#0d1a4a;font-weight:700;font-size:12px;padding:2px 6px;border-radius:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .jy .sb2{background:#0d1a4a;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:0 0 5px 5px}
 .jy .bt{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.05em}
-.jy.on svg{outline:3px solid #ffd21f;outline-offset:2px}.jy.empty .nm{background:rgba(255,255,255,.2);color:#fff}
+.jy.on svg{outline:3px solid #ffd21f;outline-offset:2px}.jy.on .k3{filter:drop-shadow(0 0 2px #ffd21f) drop-shadow(0 0 5px #ffd21f) drop-shadow(0 5px 4px rgba(0,0,0,.4))}.jy.empty .nm{background:rgba(255,255,255,.2);color:#fff}
 .jy .bgc{position:absolute;top:-4px;right:2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 13px Archivo,sans-serif;font-style:normal;color:#fff}
 .bgc.c{background:#ff5a1f;border:2px solid #fff}.bgc.v{background:#0d1a4a;border:2px solid #fff}
 .fsel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid #ffd21f;border-radius:12px;padding:10px 14px;margin-top:12px}
@@ -325,7 +325,7 @@ th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th.srt{color:var(
 button.ft{appearance:none;font:inherit;color:var(--tx);cursor:pointer}
 button.ft.mid{color:#fff}button.ft:hover{border-color:var(--org);transform:translateY(-2px);transition:.15s}
 .ft .go{font-style:normal;font-size:12px;font-weight:700;margin-top:8px;color:var(--org)}.ft.mid .go{color:#ffd9b8}
-.mj{width:40px;flex:none}.mj svg{width:100%;height:auto;display:block}
+.mj{width:40px;flex:none}.mj svg,.mj .k3{width:100%;height:auto;display:block}
 /* admin */
 .ed{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;align-content:start}
 .ed label{font-weight:700;font-size:14px;display:grid;gap:4px}
@@ -375,11 +375,11 @@ header.pb.pbp.th-baraka img.tbadge{aspect-ratio:1;padding:16px}
 .tpitch{background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 44px,transparent 44px 88px),linear-gradient(#128044,#0c5f31);border:3px solid rgba(255,255,255,.55);border-radius:16px;padding:24px 6px;display:grid;gap:18px;margin-top:8px}
 .tpitch .r{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .tj{display:grid;justify-items:center;gap:2px;width:96px;text-align:center;color:#fff}
-.tj svg{width:54px;height:49px}.tj .nm{font-weight:800;font-size:14px;line-height:1.1}.tj small{font-size:11px;opacity:.9}
+.tj svg,.tj .k3{width:54px;height:49px;object-fit:contain}.tj .nm{font-weight:800;font-size:14px;line-height:1.1}.tj small{font-size:11px;opacity:.9}
 .tj .pc{font:900 16px "Big Shoulders Display",sans-serif;background:var(--org);padding:1px 9px;border-radius:99px;margin-top:2px}
 .bpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bp{display:grid;justify-items:center;gap:2px;padding:12px 8px;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;text-align:center}
-.bp svg{width:40px;height:36px}.bp small{color:var(--mut);font-size:12px}
+.bp svg,.bp .k3{width:40px;height:36px;object-fit:contain}.bp small{color:var(--mut);font-size:12px}
 .bp.on{border-color:var(--org);box-shadow:0 0 0 2px var(--org) inset}
 </style>
 </head>
@@ -393,6 +393,7 @@ header.pb.pbp.th-baraka img.tbadge{aspect-ratio:1;padding:16px}
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
 <div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ===== Starter data: only used in demo mode (when there is no backend). With the backend running, everything comes from Turso. ===== */
 const V="Embakasi West";
@@ -568,21 +569,158 @@ const fanTxt=c=>{const h=(c||"#888").replace("#","");const r=parseInt(h.slice(0,
 const SHIRT="M20 3 2 13l8 13 7-4v33h30V22l7 4 8-13L44 3c-2 6-7 9-12 9S22 9 20 3z",NECK="M20 3c2 6 7 9 12 9s10-3 12-9";
 const cuffs=(c,w)=>`<path d="M2 13l8 13M62 13l-8 13" stroke="${c}" stroke-width="${w}" fill="none"/>`,neck=(c,w)=>`<path d="${NECK}" stroke="${c}" stroke-width="${w}" fill="none"/>`,base=c=>`<rect width="64" height="58" fill="${c}"/>`;
 const KITS={
- /* Civo United: black with gold wings, like the badge */
- civo:()=>({art:base("#0b0b0c")+'<path d="M17 27L32 41v5L17 32zM17 37l12 12v4L17 42zM47 27L32 41v5l15-14zM47 37L35 49v4l12-11z" fill="#d4a64a"/>'+cuffs("#d4a64a",5)+neck("#d4a64a",3.5),ny:35,fs:17,nc:"#ffffff"}),
- /* Elland: red with the white oval ring from the crest */
- elland:()=>({art:base("#e30000")+cuffs("#ffffff",5)+neck("#ffffff",3)+'<ellipse cx="32" cy="35" rx="12.5" ry="9.5" fill="none" stroke="#fff" stroke-width="1.7"/><ellipse cx="32" cy="35" rx="10.3" ry="7.4" fill="none" stroke="#fff" stroke-width=".7"/>',ny:40,fs:14,nc:"#ffffff"}),
+ /* Civo FC fallback: Dortmund 26/27 home */
+ civo:()=>({art:base("#fde100")+'<path d="M17 22h5L17 47zM47 22h-5l5 25z" fill="#111"/>'+cuffs("#111",5)+neck("#111",3.5),ny:38,fs:17,nc:"#111111"}),
+ /* Elland fallback: Leverkusen 25/26 away */
+ elland:()=>({art:base("#f6e4e0")+'<path d="M0 0h64v22H0z" fill="#ec9fab"/><path d="M0 0h64v9H0z" fill="#d3405a"/>'+cuffs("#c61f3f",3)+neck("#c61f3f",3),ny:42,fs:15,nc:"#d71a38"}),
  /* Samba Boys: grey facets, black sleeves and a chequered hem like the banner */
  samba:()=>({art:base("#eef0f2")+'<path d="M17 12h30v18L17 22z" fill="#dfe2e6"/><path d="M17 22l30 8v25H40z" fill="#cfd3d8"/><path d="M17 22l23 33H17z" fill="#f8f9fa"/><path d="M20 3 2 13l8 13 7-4zM44 3l18 10-8 13-7-4z" fill="#0b0b0c"/>'+cuffs("#eef0f2",3)+neck("#0b0b0c",3.2)+Array.from({length:8},(_,i)=>`<rect x="${17+i*3.75}" y="${i%2?53:51}" width="3.75" height="2" fill="#0b0b0c"/>`).join(""),ny:36,fs:17,nc:"#0b0b0c"}),
  /* Baraka: lion gold with the black shield from the crest */
  baraka:()=>({art:base("#edbc3f")+cuffs("#0b0b0b",5)+neck("#0b0b0b",3.5)+'<path d="M23.5 22h17v13.5c0 4.5-4 8-8.5 10-4.5-2-8.5-5.5-8.5-10z" fill="#0b0b0b" stroke="#fff" stroke-width=".9"/>',ny:36,fs:14,nc:"#edbc3f"}),
- /* 2nd Avenue: asphalt black with the white speed streaks */
- avenue:()=>({art:base("#0b0b0d")+'<path d="M17 44l30-6v2.4L17 46.4zM17 48.2l30-6v2.4L17 50.6zM17 52.4l30-6V49L17 54.8z" fill="#fff"/>'+cuffs("#ffffff",4)+neck("#ffffff",3),ny:36,fs:18,nc:"#ffffff"}),
+ /* 2nd Avenue fallback: Bayern 26/27 home */
+ avenue:()=>({art:base("#dc052d")+cuffs("#d9ad3c",4.5)+neck("#d9ad3c",3.5),ny:38,fs:18,nc:"#ffffff"}),
  /* Mandem: street black with the gold crown and a white brush stroke */
  mandem:()=>({art:base("#070707")+'<path d="M26.5 22.5l1.2-6 2.6 3.4L32 15.5l1.7 4.4 2.6-3.4 1.2 6z" fill="#daa33f"/><path d="M17 45.5l5-1 5 1.5 6-1.2 6 1.2 5-1 3 .8v4.7l-4 1-5-1.2-6 1.5-6-1.3-5 1.1-4-1z" fill="#fff"/><path d="M17 53l30-2.5v2.8L17 55.4z" fill="#daa33f"/>'+cuffs("#ffffff",4)+neck("#daa33f",3),ny:36,fs:15,nc:"#ffffff"}),
  def:t=>({art:base(t.c||"#888")+cuffs("rgba(255,255,255,.6)",4)+neck("#ffffff",2.5),ny:38,fs:20,nc:fanTxt(t.c)})};
-function kit(t,num){const k=(KITS[t.theme]||KITS.def)(t);
+function kit2d(t,num){const k=(KITS[t.theme]||KITS.def)(t);
  return `<svg viewBox="0 0 64 58"><defs><clipPath id="kc"><path d="${SHIRT}"/></clipPath></defs><g clip-path="url(#kc)">${k.art}</g><path d="${SHIRT}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/><text x="32" y="${k.ny}" text-anchor="middle" font-size="${k.fs}" font-weight="900" fill="${k.nc}" font-family="Big Shoulders Display,Impact,sans-serif">${num??""}</text></svg>`}
+/* ---------- 3D kits: a real shirt mesh lit and rendered with three.js, cached as sprites ----------
+   civo   = Borussia Dortmund 2026/27 home      (Faster Yellow, black side panels, tonal city print, black/white trim)
+   avenue = Bayern Munich 2026/27 home          (red with red-on-red pinstripes, gold collar and cuffs)
+   elland = Bayer Leverkusen 2025/26 away       (crimson-to-angora fade with a floral shadow print)
+   Falls back to the flat SVG shirt if WebGL or three.js is unavailable. */
+const K3={ok:null,cache:{},tex:{}},P2=d=>new Path2D(d),CUFF="M2 13l8 13M62 13l-8 13";
+const kLine=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke(P2(d))};
+const kShade=(hex,f)=>{const h=(hex||"#888888").replace("#","");const v=[0,2,4].map(i=>Math.max(0,Math.min(255,Math.round((parseInt(h.slice(i,i+2),16)||0)*f))));return "rgb("+v.join(",")+")"};
+const KP={
+ /* Borussia Dortmund 26/27 home */
+ civo(c){
+  c.fillStyle="#fde100";c.fillRect(0,0,64,58);
+  c.save();c.strokeStyle="rgba(176,138,0,.26)";c.lineWidth=.38;c.fillStyle="rgba(176,138,0,.13)";
+  /* winding-tower headframe, left */
+  c.beginPath();c.moveTo(18.5,56);c.lineTo(24,25);c.lineTo(29.5,56);c.moveTo(20.4,45);c.lineTo(27.6,45);c.moveTo(19.6,50);c.lineTo(28,40);c.moveTo(28.4,50);c.lineTo(20,40);c.moveTo(21.4,35);c.lineTo(26.6,35);c.moveTo(22,40);c.lineTo(26,30);c.moveTo(26,40);c.lineTo(22,30);c.stroke();
+  c.beginPath();c.arc(24,24,2.4,0,7);c.stroke();
+  /* Dortmunder U, right */
+  c.fillRect(37.5,23,9.5,6);c.fillRect(39.5,29,5.5,27);
+  c.beginPath();for(let y=31;y<56;y+=3.6){c.moveTo(39.5,y);c.lineTo(45,y)}c.moveTo(42.25,29);c.lineTo(42.25,56);c.stroke();
+  /* the pattern runs on to the sleeves */
+  c.beginPath();for(let k=0;k<5;k++){c.moveTo(4+k*2.2,14+k*2.2);c.lineTo(10+k*2.2,10+k*2.2+3);c.moveTo(60-k*2.2,14+k*2.2);c.lineTo(54-k*2.2,10+k*2.2+3)}c.stroke();
+  c.restore();
+  /* tapered black panels under the arms */
+  c.fillStyle="#111";c.fill(P2("M17 22h5L17 47zM47 22h-5l5 25z"));
+  /* black collar and cuffs with the white stripe through the middle */
+  kLine(c,CUFF,"#111",5.4);kLine(c,CUFF,"#fff",1.5);
+  kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#111",3.8);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#fff",1.1);
+  c.fillStyle="#111";c.beginPath();c.arc(40.5,19.5,3,0,7);c.fill();c.strokeStyle="#fde100";c.lineWidth=.55;c.beginPath();c.arc(40.5,19.5,2,0,7);c.stroke();
+  c.fill(P2("M22 20.6l5-2 .3 1.1-4.7 2z"));
+  return {ny:39,fs:17,nc:"#111",inn:"#c9b000"}},
+ /* Bayer Leverkusen 25/26 away */
+ elland(c){
+  const g=c.createLinearGradient(0,2,0,56);g.addColorStop(0,"#d3405a");g.addColorStop(.36,"#eb9eaa");g.addColorStop(.7,"#f6e1dd");g.addColorStop(1,"#f8f3eb");
+  c.fillStyle=g;c.fillRect(0,0,64,58);
+  const fl=(x,y,r,a)=>{c.fillStyle="rgba(150,22,52,.12)";for(let k=0;k<5;k++){c.save();c.translate(x,y);c.rotate(a+k*Math.PI*2/5);c.beginPath();c.ellipse(0,-r*.6,r*.33,r*.6,0,0,7);c.fill();c.restore()}c.fillStyle="rgba(150,22,52,.2)";c.beginPath();c.arc(x,y,r*.16,0,7);c.fill()};
+  fl(21,17,6.2,.3);fl(46,31,7,1);fl(25,45,6.5,2);fl(42,51,5,.5);fl(6,20,5.2,.2);fl(58,18,5,1.2);fl(35,37,3.6,.9);fl(12,32,3.4,1.6);
+  kLine(c,CUFF,"#c61f3f",3.4);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#c61f3f",3.4);
+  c.fillStyle="#d71a38";c.beginPath();c.arc(40.5,19.5,3,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(40.5,19.5,1.5,0,7);c.fill();
+  c.fillStyle="#d71a38";c.fill(P2("M22 21l1-3.2 1 .2-1 3.2zM24.6 21l1-3.2 1 .2-1 3.2z"));
+  c.fillStyle="rgba(24,38,78,.85)";c.fillRect(27,25.4,10,1.3);
+  return {ny:43,fs:16,nc:"#d71a38",inn:"#e0a5ad"}},
+ /* Bayern Munich 26/27 home */
+ avenue(c){
+  c.fillStyle="#dc052d";c.fillRect(0,0,64,58);
+  c.fillStyle="#c20327";for(let x=17.3;x<47;x+=2.5)c.fillRect(x,10,1.25,47);
+  kLine(c,CUFF,"#d9ad3c",4.8);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#d9ad3c",3.8);
+  c.fillStyle="#fff";c.beginPath();c.arc(40.5,19.5,3,0,7);c.fill();c.strokeStyle="#dc052d";c.lineWidth=.55;c.beginPath();c.arc(40.5,19.5,2,0,7);c.stroke();
+  c.fillStyle="#fff";c.fill(P2("M22 21.2l1.7-3 .9.5-1.7 3zM24.4 21.2l1.7-3 .9.5-1.7 3zM26.8 21.2l1.7-3 .9.5-1.7 3z"));
+  return {ny:40,fs:17,nc:"#ffffff",inn:"#8e0520"}},
+ samba(c){
+  c.fillStyle="#eef0f2";c.fillRect(0,0,64,58);
+  c.fillStyle="#dfe2e6";c.fill(P2("M17 12h30v18L17 22z"));c.fillStyle="#cfd3d8";c.fill(P2("M17 22l30 8v25H40z"));c.fillStyle="#f8f9fa";c.fill(P2("M17 22l23 33H17z"));
+  c.fillStyle="#0b0b0c";c.fill(P2("M20 3 2 13l8 13 7-4zM44 3l18 10-8 13-7-4z"));
+  kLine(c,CUFF,"#eef0f2",3);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#0b0b0c",3.2);
+  for(let i=0;i<8;i++){c.fillStyle="#0b0b0c";c.fillRect(17+i*3.75,i%2?53:51,3.75,2)}
+  return {ny:37,fs:17,nc:"#0b0b0c",inn:"#9ea3a9"}},
+ baraka(c){
+  c.fillStyle="#edbc3f";c.fillRect(0,0,64,58);
+  kLine(c,CUFF,"#0b0b0b",5);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#0b0b0b",3.5);
+  c.fillStyle="#0b0b0b";c.strokeStyle="#fff";c.lineWidth=.9;const s=P2("M23.5 22h17v13.5c0 4.5-4 8-8.5 10-4.5-2-8.5-5.5-8.5-10z");c.fill(s);c.stroke(s);
+  return {ny:36,fs:14,nc:"#edbc3f",inn:"#9a7418"}},
+ mandem(c){
+  c.fillStyle="#070707";c.fillRect(0,0,64,58);
+  c.fillStyle="#daa33f";c.fill(P2("M26.5 22.5l1.2-6 2.6 3.4L32 15.5l1.7 4.4 2.6-3.4 1.2 6z"));
+  c.fillStyle="#fff";c.fill(P2("M17 45.5l5-1 5 1.5 6-1.2 6 1.2 5-1 3 .8v4.7l-4 1-5-1.2-6 1.5-6-1.3-5 1.1-4-1z"));
+  c.fillStyle="#daa33f";c.fill(P2("M17 53l30-2.5v2.8L17 55.4z"));
+  kLine(c,CUFF,"#fff",4);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#daa33f",3);
+  return {ny:38,fs:15,nc:"#ffffff",inn:"#050505"}},
+ def(c,t){
+  c.fillStyle=t.c||"#888";c.fillRect(0,0,64,58);
+  kLine(c,CUFF,"rgba(255,255,255,.6)",4);kLine(c,"M20 3c2 6 7 9 12 9s10-3 12-9","#fff",2.5);
+  return {ny:38,fs:20,nc:fanTxt(t.c),inn:kShade(t.c,.6)}}};
+/* the painted kit for a club, cached (512x464 canvas for the 64x58 shirt) */
+function kBase(t){const key=KP[t.theme]?t.theme:"def"+(t.c||"");if(K3.tex[key])return K3.tex[key];
+ const cv=document.createElement("canvas");cv.width=512;cv.height=464;const c=cv.getContext("2d");c.scale(8,8);
+ const spec=(KP[t.theme]||KP.def)(c,t);
+ c.save();c.lineWidth=.1;c.strokeStyle="rgba(0,0,0,.055)";c.beginPath();for(let y=0;y<58;y+=.5){c.moveTo(0,y);c.lineTo(64,y)}c.stroke();
+ c.strokeStyle="rgba(255,255,255,.045)";c.beginPath();for(let x=0;x<64;x+=.5){c.moveTo(x,0);c.lineTo(x,58)}c.stroke();c.restore();
+ return K3.tex[key]={cv,spec}}
+/* one shared WebGL renderer, one shirt mesh */
+function k3init(){
+ const T=THREE,W=256,H=224,r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+ r.setPixelRatio(1);r.setSize(W,H);r.setClearColor(0,0);r.outputEncoding=T.sRGBEncoding;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,W/H,10,400);cam.position.set(0,0,146);
+ scene.add(new T.HemisphereLight(0xffffff,0x8892a6,.78));
+ const key=new T.DirectionalLight(0xffffff,.85);key.position.set(-40,50,70);scene.add(key);
+ const rim=new T.DirectionalLight(0xffffff,.28);rim.position.set(60,20,-40);scene.add(rim);
+ /* silhouette mask -> grid of inside vertices -> distance to the edge */
+ const GW=186,GH=162,x0=1,y0=2,sx=GW/62,sy=GH/54,mc=document.createElement("canvas");mc.width=GW+1;mc.height=GH+1;
+ const m=mc.getContext("2d");m.translate(.5,.5);m.scale(sx,sy);m.translate(-x0,-y0);m.fillStyle="#fff";m.fill(P2(SHIRT));
+ const px=m.getImageData(0,0,GW+1,GH+1).data,N=(GW+1)*(GH+1),ins=new Uint8Array(N),d=new Float32Array(N);
+ for(let i=0;i<N;i++){ins[i]=px[i*4+3]>127?1:0;d[i]=ins[i]?1e6:0}
+ const S=GW+1,rt=1.4142;
+ for(let j=0;j<=GH;j++)for(let i=0;i<=GW;i++){const k=j*S+i;if(!ins[k])continue;let v=d[k];
+  if(i>0)v=Math.min(v,d[k-1]+1);if(j>0){v=Math.min(v,d[k-S]+1);if(i>0)v=Math.min(v,d[k-S-1]+rt);if(i<GW)v=Math.min(v,d[k-S+1]+rt)}d[k]=v}
+ for(let j=GH;j>=0;j--)for(let i=GW;i>=0;i--){const k=j*S+i;if(!ins[k])continue;let v=d[k];
+  if(i<GW)v=Math.min(v,d[k+1]+1);if(j<GH){v=Math.min(v,d[k+S]+1);if(i<GW)v=Math.min(v,d[k+S+1]+rt);if(i>0)v=Math.min(v,d[k+S-1]+rt)}d[k]=v}
+ const cell=1/sx,fp=new Float32Array(N*3),bp=new Float32Array(N*3),uv=new Float32Array(N*2);
+ for(let j=0;j<=GH;j++)for(let i=0;i<=GW;i++){const k=j*S+i,x=x0+i/sx,y=y0+j/sy;
+  const dd=Math.max(0,d[k]*cell-cell*1.2),t=Math.min(dd/6.5,1),prof=1-Math.pow(1-t,2.2);
+  const wrap=-.0062*(x-32)*(x-32);
+  const low=Math.min(1,Math.max(0,(y-22)/12)),A=.5*Math.min(t*2.4,1);
+  let f=A*low*(.55*Math.sin(x*1.12+Math.sin(y*.33)*1.9)+.35*Math.sin(y*.85+x*.22));
+  for(const ax of [17,47]){const rr=Math.hypot(x-ax,y-23),an=Math.atan2(y-23,x-ax);f+=A*.55*Math.sin(an*5+ax*.3)*Math.min(rr/4,1)*Math.exp(-rr/9)}
+  const h=4.4*prof;
+  fp[k*3]=x-32;fp[k*3+1]=29-y;fp[k*3+2]=wrap+h+f;
+  bp[k*3]=x-32;bp[k*3+1]=29-y;bp[k*3+2]=wrap-h*.9-f*.4;
+  uv[k*2]=x/64;uv[k*2+1]=1-y/58}
+ const fi=[],bi=[];
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const a=j*S+i,b=a+1,c=a+S,e=c+1;if(!(ins[a]&&ins[b]&&ins[c]&&ins[e]))continue;fi.push(a,c,e,a,e,b);bi.push(a,e,c,a,b,e)}
+ const mk=(pos,idx,withUV)=>{const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(pos,3));if(withUV)g.setAttribute("uv",new T.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g};
+ const tc=document.createElement("canvas");tc.width=512;tc.height=464;
+ const map=new T.CanvasTexture(tc);map.encoding=T.sRGBEncoding;map.anisotropy=4;
+ const front=new T.Mesh(mk(fp,fi,true),new T.MeshStandardMaterial({map,roughness:.88,metalness:0}));
+ const innerMat=new T.MeshStandardMaterial({color:0x888888,roughness:1,side:T.DoubleSide});
+ const back=new T.Mesh(mk(bp,bi,false),innerMat);
+ /* the inside of the back of the collar, seen through the neck opening */
+ const sh=new T.Shape();sh.moveTo(20-32,26);sh.bezierCurveTo(22-32,20,27-32,17,0,17);sh.bezierCurveTo(37-32,17,42-32,20,44-32,26);sh.lineTo(42-32,26.4);sh.lineTo(22-32,26.4);sh.closePath();
+ const nbMat=new T.MeshStandardMaterial({color:0x666666,roughness:1,side:T.DoubleSide}),nb=new T.Mesh(new T.ShapeGeometry(sh),nbMat);nb.position.z=-1.6;
+ const g=new T.Group();g.add(front,back,nb);g.rotation.set(-.07,-.34,0);scene.add(g);
+ return {r,scene,cam,tc,map,innerMat,nbMat,W,H}}
+function kit3(t,num){
+ if(K3.ok===false||typeof THREE==="undefined"||!window.Path2D){return null}
+ try{
+  const base=kBase(t),key=(KP[t.theme]?t.theme:"def"+(t.c||""))+"|"+(num??"");
+  if(K3.cache[key])return K3.cache[key];
+  if(!K3.e)K3.e=k3init();
+  const e=K3.e,c=e.tc.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,512,464);c.drawImage(base.cv,0,0);
+  const s=base.spec;
+  if(num!==undefined&&num!==null&&num!==""){c.fillStyle=s.nc;c.font="900 "+s.fs*8+"px 'Big Shoulders Display',Impact,sans-serif";c.textAlign="center";c.textBaseline="alphabetic";c.fillText(String(num),256,s.ny*8)}
+  e.map.needsUpdate=true;e.innerMat.color.set(s.inn);e.nbMat.color.set(s.inn).multiplyScalar(.62);
+  e.r.render(e.scene,e.cam);
+  const url=e.r.domElement.toDataURL("image/png");
+  if(!document.fonts||document.fonts.check("900 20px 'Big Shoulders Display'"))K3.cache[key]=url;
+  K3.ok=true;return url
+ }catch(err){K3.ok=false;console.warn("3D kits unavailable, using flat shirts",err);return null}}
+function kit(t,num){const u=kit3(t,num);return u?`<img class="k3" src="${u}" alt="" draggable="false">`:kit2d(t,num)}
 function lineupHTML(w){const cfg=FAN.st.cfg,bench=w.picks.slice(7).map(id=>{const s=w.subs.find(x=>x.in===id);return s?s.out:id}),subIn=new Set(w.subs.map(s=>s.in)),subOut=new Set(w.subs.map(s=>s.out));
  const sub=id=>`${(w.per[id]||0)*(id===w.cap?cfg.captain:1)} pts${id===w.cap?" (×"+cfg.captain+")":""}${subIn.has(id)?" ↑":subOut.has(id)?" ↓":""}`;
  return pitchHTML([...w.start,...bench],{cap:w.cap,vice:w.vice,sub})+(w.subs.length?`<p class="hint" style="margin-top:10px">Auto-subs: ${w.subs.map(s=>esc(pl(s.in).name)+" came on for "+esc(pl(s.out).name)).join(", ")}.</p>`:"")}
