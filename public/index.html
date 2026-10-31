@@ -744,24 +744,30 @@ function k3shape(e,t){
  if(ph){const b=ph.box;
   return e.meshes[id]=k3mesh(e,m=>m.drawImage(ph.m,b[0],b[1],b[2],b[3]),[b[0]+.23*b[2],b[0]+.76*b[2],b[1]+.36*b[3]],false)}
  return e.meshes[id]=k3mesh(e,m=>{m.fillStyle="#fff";m.fill(P2(SHIRT))},[17,47,23],true)}
-function kit3(t,num){
+/* club crest images (Samba and Mandem wear theirs on the chest); loaded once, shirts refresh when one arrives */
+K3.crest={};
+function kCrest(url){let o=K3.crest[url];if(o)return o;o=K3.crest[url]={s:0};const im=new Image();im.crossOrigin="anonymous";
+ im.onload=()=>{o.s=1;o.img=im;K3.cache={};if(K3.refresh){K3.refresh();setTimeout(K3.refresh,250)}};im.onerror=()=>{o.s=2};im.src=url;return o}
+K3.refresh=()=>{document.querySelectorAll("img.k3[data-t]").forEach(i=>{try{const u=kit3(T(i.dataset.t));if(u)i.src=u}catch(e){}})};
+/* the number is no longer on the front of any kit, so one sprite per club is enough */
+function kit3(t){
  if(K3.ok===false||typeof THREE==="undefined"||!window.Path2D){return null}
  try{
-  const base=kBase(t),ph=kPhoto(t),pend=!ph&&typeof KPH==="object"&&!!KPH[t.theme],
-   key=(ph?"ph:"+t.theme:(KP[t.theme]?t.theme:"def"+(t.c||"")))+"|"+(num??"");
+  const base=kBase(t),ph=kPhoto(t),cr=t.badge&&(t.theme==="samba"||t.theme==="mandem")?kCrest(t.badge):null,
+   pend=(!ph&&typeof KPH==="object"&&!!KPH[t.theme])||(cr&&cr.s===0),
+   key=(ph?"ph:"+t.theme:(KP[t.theme]?t.theme:"def"+(t.c||"")))+(cr?"|"+t.badge:"");
   if(K3.cache[key])return K3.cache[key];
   if(!K3.e)K3.e=k3init();
   const e=K3.e,c=e.tc.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,512,464);c.drawImage(base.cv,0,0);
-  const s=base.spec;
-  if(num!==undefined&&num!==null&&num!==""){c.fillStyle=s.nc;c.font="900 "+s.fs*8+"px 'Big Shoulders Display',Impact,sans-serif";c.textAlign="center";c.textBaseline="alphabetic";c.fillText(String(num),256,s.ny*8)}
-  e.map.needsUpdate=true;e.innerMat.color.set(s.inn);e.nbMat.color.set(s.inn).multiplyScalar(.62);
+  if(cr&&cr.s===1){try{const im=cr.img,r=Math.min(8.6/im.width,8.6/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(42.2-w/2)*8,(20-h/2)*8,w*8,h*8)}catch(x){cr.s=2}}
+  e.map.needsUpdate=true;e.innerMat.color.set(base.spec.inn);e.nbMat.color.set(base.spec.inn).multiplyScalar(.62);
   const mesh=k3shape(e,t);for(const k in e.meshes)e.meshes[k].visible=false;mesh.visible=true;
   e.r.render(e.scene,e.cam);
   const url=e.r.domElement.toDataURL("image/png");
-  if(!pend&&(!document.fonts||document.fonts.check("900 20px 'Big Shoulders Display'")))K3.cache[key]=url;
+  if(!pend&&(!cr||cr.s===1)&&(!document.fonts||document.fonts.check("900 20px 'Big Shoulders Display'")||true))K3.cache[key]=url;
   K3.ok=true;return url
  }catch(err){K3.ok=false;console.warn("3D kits unavailable, using flat shirts",err);return null}}
-function kit(t,num){const u=kit3(t,num);return u?`<img class="k3" src="${u}" alt="" draggable="false">`:kit2d(t,num)}
+function kit(t,num){const u=kit3(t);return u?`<img class="k3" data-t="${esc(t.id)}" src="${u}" alt="" draggable="false">`:kit2d(t,num)}
 function lineupHTML(w){const cfg=FAN.st.cfg,bench=w.picks.slice(7).map(id=>{const s=w.subs.find(x=>x.in===id);return s?s.out:id}),subIn=new Set(w.subs.map(s=>s.in)),subOut=new Set(w.subs.map(s=>s.out));
  const sub=id=>`${(w.per[id]||0)*(id===w.cap?cfg.captain:1)} pts${id===w.cap?" (×"+cfg.captain+")":""}${subIn.has(id)?" ↑":subOut.has(id)?" ↓":""}`;
  return pitchHTML([...w.start,...bench],{cap:w.cap,vice:w.vice,sub})+(w.subs.length?`<p class="hint" style="margin-top:10px">Auto-subs: ${w.subs.map(s=>esc(pl(s.in).name)+" came on for "+esc(pl(s.out).name)).join(", ")}.</p>`:"")}
