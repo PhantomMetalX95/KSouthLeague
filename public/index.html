@@ -382,6 +382,34 @@ header.pb.pbp.th-baraka img.tbadge{aspect-ratio:1;padding:16px}
 .bp{display:grid;justify-items:center;gap:2px;padding:12px 8px;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;text-align:center}
 .bp svg,.bp .k3{width:40px;height:36px;object-fit:contain}.bp small{color:var(--mut);font-size:12px}
 .bp.on{border-color:var(--org);box-shadow:0 0 0 2px var(--org) inset}
+
+/* ==== mobile fixes ==== */
+/* grid items must be allowed to shrink below their content on mobile */
+@media(max-width:860px){.cols>*{min-width:0}}
+.ts{max-width:100%}
+
+body{overflow-x:clip}
+/* footer: link run had no wrap opportunities, forcing the page 519px wide */
+footer .w>div:last-of-type{display:flex;flex-wrap:wrap;gap:4px 0}
+footer a{display:inline-block;margin:4px 16px 4px 0}
+/* nav: clean swipeable menu row, no visible scrollbar */
+nav ul{scrollbar-width:none;-ms-overflow-style:none;padding-right:16px;-webkit-overflow-scrolling:touch}
+@media(max-width:860px){nav ul{mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}}
+nav ul::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+  nav .w{gap:12px}
+  nav li a{padding:8px 10px;font-size:14px}
+  .m{gap:8px;padding:12px 12px}
+  .m .s{min-width:64px;font-size:26px}
+  th,td{padding:10px 8px}
+  table{min-width:460px}
+  section{padding:32px 0 4px}
+  .pb{padding:44px 0 40px}
+  .hd{gap:10px}
+}
+@media(max-width:400px){
+  .m .s{min-width:56px;font-size:23px}
+}
 </style>
 </head>
 <body>
