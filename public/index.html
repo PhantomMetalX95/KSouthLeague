@@ -414,6 +414,86 @@ nav ul::-webkit-scrollbar{display:none}
 @media(max-width:400px){
   .m .s{min-width:56px;font-size:23px}
 }
+
+/* =====================================================================
+   BACKGROUND UPGRADE  (additive layer: markup and JS untouched)
+   1. Site-wide dot-grid texture   2. Champions League   3. Fantasy
+   ===================================================================== */
+
+/* ---------- 1. Site texture (home, table, news, matches...) ---------- */
+:root{--dot:rgba(13,26,74,.075)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--dot:rgba(127,212,255,.08)}}
+:root[data-theme="dark"]{--dot:rgba(127,212,255,.08)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/24px 24px,
+    repeating-linear-gradient(122deg,transparent 0 46px,rgba(255,90,31,.03) 46px 47px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);
+  mask-image:linear-gradient(180deg,#000,transparent 88%)}
+
+/* ---------- shared: lets background layers sit behind the content ---------- */
+.clw.th-ucl,.clw.th-fan{position:relative;isolation:isolate;overflow:clip}
+.clw.th-ucl::before,.clw.th-ucl::after,
+.clw.th-fan::before,.clw.th-fan::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+
+/* ---------- 2. CHAMPIONS LEAGUE: starball mesh + floodlights ---------- */
+/* hex "starball" mesh + sonar rings, strongest top-right and bottom-left */
+.clw.th-ucl::before{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15Z' fill='%23fff' fill-opacity='.012'/%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15ZM26 60V90' fill='none' stroke='%237fd4ff' stroke-opacity='.15' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/78px 135px,
+    repeating-radial-gradient(circle at 94% -4%,transparent 0 70px,rgba(127,212,255,.08) 70px 72px);
+  -webkit-mask-image:
+    radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),
+    radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),
+    radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent);
+  mask-image:
+    radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),
+    radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),
+    radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent)}
+/* three stadium floodlight beams that slowly breathe */
+.clw.th-ucl::after{
+  background:
+    conic-gradient(from 152deg at 8% -8%,transparent 0 3deg,rgba(150,215,255,.22) 9deg,transparent 21deg 360deg),
+    conic-gradient(from 190deg at 94% -8%,transparent 0 5deg,rgba(150,215,255,.18) 13deg,transparent 25deg 360deg),
+    conic-gradient(from 168deg at 50% -14%,transparent 0 3deg,rgba(255,255,255,.07) 8deg,transparent 15deg 360deg);
+  -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.6) 30%,transparent 78%);
+  mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.6) 30%,transparent 78%);
+  animation:uclBeam 11s ease-in-out infinite}
+@keyframes uclBeam{0%,100%{opacity:.65}50%{opacity:1}}
+
+/* ---------- 3. FANTASY: floodlit turf, pitch markings, brand corner ---------- */
+/* pitch markings: centre circle + halfway line (top), penalty area (bottom) */
+.clw.th-fan::before{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Ccircle cx='340' cy='170' r='150' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='3'/%3E%3Ccircle cx='340' cy='170' r='7' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") right 0 top -50px/340px 340px no-repeat,
+    linear-gradient(90deg,transparent,rgba(255,255,255,.13) 55%,rgba(255,255,255,.13)) 0 119px/100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='330' viewBox='0 0 600 330'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.15' stroke-width='3'%3E%3Cpath d='M100 330V90H500V330'/%3E%3Cpath d='M215 330V220H385V330'/%3E%3Cpath d='M256.6 90A91 91 0 0 1 343.4 90'/%3E%3Cpath d='M265 330V318H335V330'/%3E%3C/g%3E%3Ccircle cx='300' cy='170' r='4.5' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") left 3% bottom 0/min(620px,94%) auto no-repeat}
+/* depth: checker mowing, sun sweep, vignette, and the orange/white/sky corner band */
+.clw.th-fan::after{
+  background:
+    linear-gradient(225deg,rgba(255,90,31,.30) 0 9%,transparent 9% 13%,rgba(255,255,255,.17) 13% 16%,transparent 16% 20%,rgba(127,212,255,.15) 20% 22%,transparent 22%) right top/380px 380px no-repeat,
+    linear-gradient(112deg,transparent 26%,rgba(255,255,255,.065) 42%,rgba(255,255,255,.015) 52%,transparent 64%),
+    radial-gradient(ellipse 125% 72% at 50% 46%,transparent 52%,rgba(0,28,14,.4)),
+    linear-gradient(180deg,transparent 82%,rgba(0,28,14,.32)),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 90px,rgba(255,255,255,.03) 90px 180px)}
+
+/* fantasy banner: spotlight + sunburst behind the jersey, turf dots */
+.pb.th-fan{background:
+  radial-gradient(ellipse 38% 150% at 85% 50%,rgba(255,209,102,.34),transparent 68%),
+  repeating-conic-gradient(from 0deg at 85% 50%,rgba(255,255,255,.055) 0 5deg,transparent 5deg 12deg),
+  radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.7px) 0 0/26px 26px,
+  repeating-linear-gradient(90deg,#0f5a37 0 90px,#116b41 90px 180px)}
+
+/* a little extra runway under the content so the pitch end / stadium glow is visible */
+.clw.th-ucl{padding-bottom:84px}
+.clw.th-fan{padding-bottom:120px}
+
+/* ---------- small screens + reduced motion ---------- */
+@media(max-width:700px){
+  .clw.th-ucl::before{background-size:52px 90px,auto}
+  .clw.th-fan::after{background-size:240px 240px,auto,auto,auto,auto}
+}
+@media(prefers-reduced-motion:reduce){.clw.th-ucl::after{animation:none}}
 </style>
 </head>
 <body>
