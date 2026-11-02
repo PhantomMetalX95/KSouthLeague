@@ -14,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0a1233;--card:#121e52;--tx:#eef2ff;--mut:#9aa7d6;--line:#26346f;--acc:#7fd4ff}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Archivo,system-ui,sans-serif}
+body{background:var(--bg);background-image:radial-gradient(ellipse 80% 46% at 50% -8%,rgba(127,212,255,.07),transparent 62%),radial-gradient(ellipse 55% 40% at 102% 112%,rgba(255,90,31,.05),transparent 65%);color:var(--tx);font:400 16px/1.5 Archivo,system-ui,sans-serif}
 h1,h2,h3,.d{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:800;line-height:.95}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--org);outline-offset:2px}
@@ -258,7 +258,7 @@ th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th.srt{color:var(
 @keyframes tw{50%{opacity:.45;filter:brightness(1.6)}}
 @media(max-width:700px){.pb.th-ucl .w{padding-right:20px}.sb{position:relative;right:auto;top:auto;transform:none;width:150px;margin:0 0 6px 20px}}
 @media(prefers-reduced-motion:reduce){.sb i{animation:none}}
-.clw.th-ucl{background:linear-gradient(180deg,#060b2b,#0b1450 55%,#050823);--card:#0e1a58;--bg:#060b2b;--tx:#eef2ff;--line:#26389a;--mut:#9db0ff;--acc:#7fd4ff;--org:#7fd4ff;color:var(--tx);padding-bottom:40px}
+.clw.th-ucl{background:radial-gradient(1.4px 1.4px at 14% 11%,rgba(255,255,255,.85),transparent 55%),radial-gradient(1px 1px at 37% 33%,rgba(207,233,255,.6),transparent 55%),radial-gradient(1.6px 1.6px at 61% 7%,rgba(255,255,255,.8),transparent 55%),radial-gradient(1px 1px at 83% 25%,rgba(207,233,255,.6),transparent 55%),radial-gradient(1.2px 1.2px at 8% 51%,rgba(255,255,255,.7),transparent 55%),radial-gradient(1px 1px at 70% 57%,rgba(207,233,255,.5),transparent 55%),radial-gradient(1.4px 1.4px at 92% 73%,rgba(255,255,255,.7),transparent 55%),radial-gradient(1px 1px at 29% 87%,rgba(207,233,255,.45),transparent 55%),radial-gradient(ellipse 60% 42% at 86% 12%,rgba(56,189,248,.16),transparent 70%),radial-gradient(ellipse 52% 46% at 6% 92%,rgba(255,140,60,.13),transparent 70%),repeating-conic-gradient(from 200deg at 88% 18%,rgba(127,212,255,.05) 0 3deg,transparent 3deg 12deg),repeating-linear-gradient(90deg,rgba(127,212,255,.028) 0 2px,transparent 2px 140px),linear-gradient(180deg,#060b2b,#0b1450 55%,#050823);--card:#0e1a58;--bg:#060b2b;--tx:#eef2ff;--line:#26389a;--mut:#9db0ff;--acc:#7fd4ff;--org:#7fd4ff;color:var(--tx);padding-bottom:40px}
 .clw.th-ucl .ts,.clw.th-ucl .m,.clw.th-ucl .km{box-shadow:0 0 0 1px rgba(127,212,255,.08),0 10px 30px rgba(0,0,40,.35)}
 .clw.th-ucl .hd::after{background:linear-gradient(90deg,#7fd4ff 0 56px,#26389a 56px)}
 .bracket{display:flex;gap:22px;overflow-x:auto;padding-bottom:10px}
@@ -276,6 +276,10 @@ th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th.srt{color:var(
 .pb.th-fan::before{right:auto;left:-10px;-webkit-text-stroke-color:rgba(255,255,255,.14)}
 .pb.th-fan::after{height:12px;background:linear-gradient(90deg,#fff 0 40%,#ff5a1f 40% 70%,#fff 70%)}
 .pb.th-fan h1{text-shadow:0 4px 0 rgba(0,0,0,.25)}.pb.th-fan .crumb{color:#ffd9b8}.pb.th-fan p{color:#d8f5e4}
+.clw.th-fan{background:radial-gradient(ellipse 55% 42% at 92% 0%,rgba(255,90,31,.24),transparent 70%),radial-gradient(ellipse 48% 40% at 2% 100%,rgba(255,90,31,.15),transparent 70%),radial-gradient(ellipse 40% 30% at 50% 55%,rgba(255,255,255,.05),transparent 70%),radial-gradient(rgba(255,255,255,.055) 1.5px,transparent 1.5px),repeating-linear-gradient(90deg,#0e5234 0 90px,#116b41 90px 180px);background-size:auto,auto,auto,26px 26px,auto;--card:#0b4a2e;--bg:#0f5a37;--tx:#f2fff8;--line:#2e7a52;--mut:#a9d8bf;--acc:#ffd166;--org:#ff5a1f;color:var(--tx);padding-bottom:40px;box-shadow:inset 0 14px 30px rgba(0,0,0,.25)}
+.clw.th-fan .fhero,.clw.th-fan .fbar div,.clw.th-fan .wkbar a,.clw.th-fan .m,.clw.th-fan .ts,.clw.th-fan .bench{box-shadow:0 10px 26px rgba(0,40,20,.35)}
+.clw.th-fan .hd::after{background:linear-gradient(90deg,#ff5a1f 0 56px,#2e7a52 56px)}
+.clw.th-fan .tabs button[aria-selected=true]{color:#0b4a2e}
 .pb .fj{position:absolute;right:max(20px,calc(50% - 520px));top:50%;transform:translateY(-50%) rotate(6deg);width:clamp(120px,19vw,230px);filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
 @media(max-width:700px){.pb .fj{opacity:.3;right:-14px}}
 .fhero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--org);border-radius:14px;padding:20px 24px;margin-bottom:18px}
@@ -1035,7 +1039,7 @@ champions(){const cs=D.site.cl||{},L=D.cl,
  const hero=cw?`<div class="chm" style="--c:${esc(cw.c)}">${TROPHY}<div><span class="tag">${esc(cs.season||"")} Champions League winners</span><h2>${esc(cw.name)}</h2></div>${glBadge(cw)}</div>`:"";
  return B+`<div class="clw th-ucl"><main class="w"><section>${hero}<div class="tabs"><button role="tab" data-cv="table" aria-selected="${CV==="table"}">Group stage</button><button role="tab" data-cv="ko" aria-selected="${CV==="ko"}">Knockouts</button><button role="tab" data-cv="all" aria-selected="${CV==="all"}">All matches</button></div><div id="cv"></div></section></main></div>`},
 
-fantasy(){return banner("FAN","Fantasy","Pick your seven, bench three, and beat the rest of the league. Free to play.",null,null,"th-fan",FANJ)+`<main class="w"><section id="fan"></section></main>`},
+fantasy(){return banner("FAN","Fantasy","Pick your seven, bench three, and beat the rest of the league. Free to play.",null,null,"th-fan",FANJ)+`<div class="clw th-fan"><main class="w"><section id="fan"></section></main></div>`},
 stats(){return banner("STATS","Stats","Goals, assists, cards and clean sheets across the league.")+`<main class="w"><section><div class="tabs"><button role="tab" data-sv="pl" aria-selected="${SV==="pl"}">Players</button><button role="tab" data-sv="tm" aria-selected="${SV==="tm"}">Teams</button></div><div id="sv"></div></section></main>`},
 down(){return banner("OFFLINE","Back shortly","The league site can't reach its database right now. Please try again in a minute.")+`<main class="w"><section><a class="btn" href="#/" onclick="location.reload();return false">Try again</a></section></main>`},
 admin(){const head=banner("ADMIN","Admin","Add fixtures, enter scores, write news, update teams and build squads.");
