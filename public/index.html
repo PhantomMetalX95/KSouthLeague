@@ -416,82 +416,221 @@ nav ul::-webkit-scrollbar{display:none}
 }
 
 /* =====================================================================
-   BACKGROUND UPGRADE  (additive layer: markup and JS untouched)
-   1. Site-wide dot-grid texture   2. Champions League   3. Fantasy
+   v2 THEMES (additive layer: markup and JS untouched)
+   - Site dot texture
+   - FANTASY  -> Premier League Fantasy look (purple / neon / white cards / striped pitch)
+   - CHAMPIONS LEAGUE -> UEFA Champions League look (royal blue glass / starball / stars)
    ===================================================================== */
 
-/* ---------- 1. Site texture (home, table, news, matches...) ---------- */
+/* ---------- site texture (home, table, news, matches...) ---------- */
 :root{--dot:rgba(13,26,74,.075)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--dot:rgba(127,212,255,.08)}}
 :root[data-theme="dark"]{--dot:rgba(127,212,255,.08)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/24px 24px,
+  background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/24px 24px,
     repeating-linear-gradient(122deg,transparent 0 46px,rgba(255,90,31,.03) 46px 47px);
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);
-  mask-image:linear-gradient(180deg,#000,transparent 88%)}
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);mask-image:linear-gradient(180deg,#000,transparent 88%)}
 
-/* ---------- shared: lets background layers sit behind the content ---------- */
+/* ---------- shared plumbing: background layers sit behind content ---------- */
 .clw.th-ucl,.clw.th-fan{position:relative;isolation:isolate;overflow:clip}
-.clw.th-ucl::before,.clw.th-ucl::after,
-.clw.th-fan::before,.clw.th-fan::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.clw.th-ucl::before,.clw.th-ucl::after,.clw.th-fan::before,.clw.th-fan::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 
-/* ---------- 2. CHAMPIONS LEAGUE: starball mesh + floodlights ---------- */
-/* hex "starball" mesh + sonar rings, strongest top-right and bottom-left */
+
+/* =====================================================================
+   FANTASY  ->  PREMIER LEAGUE FANTASY
+   purple #37003c  neon green #00ff85  cyan #04f5ff  magenta #e90052
+   ===================================================================== */
+.clw.th-fan{
+  background:
+    radial-gradient(ellipse 62% 38% at 100% 0%,rgba(4,245,255,.30),transparent 62%),
+    radial-gradient(ellipse 55% 42% at 0% 62%,rgba(233,0,82,.26),transparent 64%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(0,255,133,.18),transparent 66%),
+    linear-gradient(180deg,#3d0043 0%,#2e0034 55%,#240029 100%);
+  --card:#fff;--bg:#f4eef8;--tx:#37003c;--line:#e8dded;--mut:#7b6a87;--acc:#00ff85;--org:#e90052;
+  color:#fff;padding-bottom:84px;box-shadow:none}
+/* decoration: faint pitch lines on the purple + angled shards + neon corner band */
+.clw.th-fan::before{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Ccircle cx='340' cy='170' r='150' fill='none' stroke='%23fff' stroke-opacity='.10' stroke-width='3'/%3E%3Ccircle cx='340' cy='170' r='7' fill='%23fff' fill-opacity='.14'/%3E%3C/svg%3E") right 0 top -50px/340px 340px no-repeat,
+    linear-gradient(90deg,transparent,rgba(255,255,255,.08) 55%,rgba(255,255,255,.08)) 0 119px/100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='330' viewBox='0 0 600 330'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.10' stroke-width='3'%3E%3Cpath d='M100 330V90H500V330'/%3E%3Cpath d='M215 330V220H385V330'/%3E%3Cpath d='M256.6 90A91 91 0 0 1 343.4 90'/%3E%3Cpath d='M265 330V318H335V330'/%3E%3C/g%3E%3Ccircle cx='300' cy='170' r='4.5' fill='%23fff' fill-opacity='.14'/%3E%3C/svg%3E") left 3% bottom 0/min(620px,94%) auto no-repeat,
+    repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 46px)}
+.clw.th-fan::after{
+  background:
+    linear-gradient(225deg,rgba(233,0,82,.9) 0 7%,transparent 7% 10%,rgba(4,245,255,.9) 10% 13%,transparent 13% 16%,rgba(0,255,133,.9) 16% 18%,transparent 18%) right top/420px 420px no-repeat,
+    radial-gradient(ellipse 125% 72% at 50% 46%,transparent 55%,rgba(10,0,16,.45)),
+    linear-gradient(180deg,transparent 85%,rgba(10,0,16,.35))}
+
+/* banner */
+.pb.th-fan{background:
+  radial-gradient(ellipse 40% 150% at 86% 50%,rgba(4,245,255,.38),transparent 66%),
+  radial-gradient(ellipse 45% 130% at 0% 100%,rgba(233,0,82,.40),transparent 60%),
+  repeating-conic-gradient(from 0deg at 86% 50%,rgba(255,255,255,.05) 0 5deg,transparent 5deg 12deg),
+  linear-gradient(120deg,#37003c 20%,#5a0b63 70%,#7a1a7e)}
+.pb.th-fan::before{-webkit-text-stroke-color:rgba(255,255,255,.10)}
+.pb.th-fan::after{height:8px;background:linear-gradient(90deg,#e90052,#04f5ff 50%,#00ff85)}
+.pb.th-fan h1{text-shadow:none;letter-spacing:-.01em}
+.pb.th-fan .crumb{color:#04f5ff}.pb.th-fan p{color:#ecd9f2}
+.pb .fj path{fill:#00ff85;stroke:#37003c}.pb .fj text{fill:#37003c}
+
+/* headings + labels */
+.clw.th-fan .hd h2,.clw.th-fan .chips h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.clw.th-fan .hd h2{font-size:clamp(26px,4vw,34px)}
+.clw.th-fan .hd::after{background:linear-gradient(90deg,#00ff85 0 56px,rgba(255,255,255,.18) 56px)}
+.clw.th-fan .hd a{color:#00ff85}
+.clw.th-fan .dt{color:rgba(255,255,255,.75)}
+.clw.th-fan .hint{color:rgba(255,255,255,.78)}
+.clw.th-fan :is(.mk,.ed,.fsel,.chip,.fhero) .hint{color:var(--mut)}
+.clw.th-fan .empty{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);color:#fff;border-radius:16px}
+.clw.th-fan select{color:var(--tx)}
+
+/* every white card keeps dark text */
+.clw.th-fan :is(.fhero,.ft,.fbar div,.fcard,.m,.ts,.mk,.fsel,.chip,.ed,.stats div,.lb,.pl){color:var(--tx)}
+.clw.th-fan :is(.fhero,.ft,.fbar div,.fcard,.m,.ts,.mk,.fsel,.chip,.ed,.stats div,.lb,.pl,.bench){box-shadow:0 12px 30px rgba(20,0,30,.35)}
+
+/* main tabs + gameweek picker */
+.clw.th-fan .tabs button{border-color:rgba(255,255,255,.35);color:#fff;font-weight:700}
+.clw.th-fan .tabs button[aria-selected=true]{background:#00ff85;border-color:#00ff85;color:#37003c}
+.clw.th-fan .wkbar a{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);color:#fff;border-radius:50%;width:46px;font:800 18px Archivo,sans-serif;box-shadow:none}
+.clw.th-fan .wkbar a.on{background:#00ff85;border-color:#00ff85;color:#37003c;box-shadow:0 0 0 4px rgba(0,255,133,.25)}
+
+/* status screen: Average / Your points / Highest */
+.clw.th-fan .ft{border:0;border-radius:18px;padding:22px 16px}
+.clw.th-fan .ft span{text-transform:none;letter-spacing:0;font-weight:700;font-size:14px;color:var(--mut)}
+.clw.th-fan .ft b{font-family:Archivo,sans-serif;font-weight:900;font-size:54px;letter-spacing:-.04em;color:#37003c}
+.clw.th-fan .ft .go{color:#e90052}
+.clw.th-fan .ft.mid{background:linear-gradient(150deg,#37003c 0%,#62106d 100%);color:#fff;box-shadow:0 0 0 1px rgba(0,255,133,.55),0 18px 40px rgba(0,0,0,.4),0 0 44px rgba(0,255,133,.22)}
+.clw.th-fan .ft.mid span,.clw.th-fan .ft.mid small{color:#ecd9f2}
+.clw.th-fan .ft.mid b{font-size:92px;color:#00ff85;text-shadow:0 0 28px rgba(0,255,133,.45)}
+.clw.th-fan .ft.mid .go{color:#04f5ff}
+.clw.th-fan button.ft:hover{border-color:transparent}
+
+/* stat tiles */
+.clw.th-fan .fbar div{--ac:#04f5ff;border:0;border-radius:16px;box-shadow:0 12px 30px rgba(20,0,30,.35),inset 0 -4px 0 var(--ac)}
+.clw.th-fan .fbar div:nth-child(3n+2){--ac:#00ff85}.clw.th-fan .fbar div:nth-child(3n){--ac:#e90052}
+.clw.th-fan .fbar span{text-transform:none;letter-spacing:0;font-weight:700;font-size:13px}
+.clw.th-fan .fbar b{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.03em;color:#37003c;font-size:28px}
+.clw.th-fan .stats b{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.03em;font-size:34px}
+.clw.th-fan .stats div{border:0;border-radius:16px}
+
+/* deadline strip */
+.clw.th-fan .fdl{background:linear-gradient(90deg,rgba(0,255,133,.2),rgba(4,245,255,.08));border:1px solid rgba(255,255,255,.22);border-left:6px solid #00ff85;color:#fff;border-radius:14px;box-shadow:none}
+
+/* Pick Team / Transfers / Chips tiles */
+.clw.th-fan .fcard{border:0;border-radius:18px;padding:18px 20px}
+.clw.th-fan .fcard b{font:800 22px/1.1 Archivo,sans-serif;letter-spacing:-.01em;color:#37003c}
+.clw.th-fan .fcard small{color:var(--mut)}
+.clw.th-fan .fcard .fi path,.clw.th-fan .fcard .fi{fill:#e90052}
+.clw.th-fan .fcard i:not(.fi){margin-left:auto;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#00ff85;color:#37003c;font:800 24px/1 Archivo,sans-serif;padding-bottom:3px}
+.clw.th-fan .fcard:hover{border-color:transparent;transform:translateY(-3px);box-shadow:0 0 0 2px #04f5ff,0 18px 36px rgba(0,0,0,.4)}
+
+/* sign-in card */
+.clw.th-fan .fhero{border:0;border-left:8px solid #e90052;border-radius:18px}
+.clw.th-fan .fhero h2{color:#37003c}
+
+/* Pick Team | Transfers switch */
+.clw.th-fan .seg{background:rgba(255,255,255,.12);border:0;box-shadow:none}
+.clw.th-fan .seg button{color:#fff}
+.clw.th-fan .seg button[aria-selected=true]{background:#00ff85;color:#37003c}
+
+/* buttons */
+.clw.th-fan .btn{background:#00ff85;color:#37003c;font-weight:800}
+.clw.th-fan .btn.o{background:transparent;border:2px solid currentColor;color:#fff}
+.clw.th-fan :is(.fsel,.mk,.ed,.fhero,.chip) .btn.o{color:#37003c}
+.clw.th-fan .fsel{border:2px solid #04f5ff;border-radius:14px}
+.clw.th-fan .mk{border:2px solid #04f5ff;border-radius:16px}
+.clw.th-fan th.srt{color:#e90052}
+
+/* the pitch: striped turf, touchlines, penalty area, centre arc */
+.clw.th-fan .pitch2{border:0;border-radius:18px;padding:28px 10px 58px;gap:16px;box-shadow:0 24px 50px rgba(0,0,0,.4);
+  background:
+    radial-gradient(circle at 50% calc(100% - 10px),transparent 0 42px,rgba(255,255,255,.7) 42px 44.5px,transparent 45px),
+    repeating-linear-gradient(0deg,#1da45a 0 56px,#17944f 56px 112px)}
+.clw.th-fan .pitch2::before{top:9px;width:44%;height:76px;border:2px solid rgba(255,255,255,.7);border-top:0;border-radius:0 0 8px 8px}
+.clw.th-fan .pitch2::after{content:"";position:absolute;inset:9px;border:2px solid rgba(255,255,255,.7);border-radius:10px;pointer-events:none}
+.clw.th-fan .pitch2.tx{padding-top:44px}
+
+/* bench */
+.clw.th-fan .bench{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:30px 10px 12px}
+.clw.th-fan .bench>b{color:#00ff85;letter-spacing:.1em}
+.clw.th-fan .bench.tx{padding-top:50px}
+.clw.th-fan .bench .jy .bt,.clw.th-fan .pitch2 .jy .bt{color:#fff}
+
+/* player cards: white name tag over a purple fixture strip */
+.clw.th-fan .jy .nm{background:#fff;color:#37003c;font-weight:800;border-radius:6px 6px 0 0;padding:3px 7px;margin-top:3px;min-width:74%;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.clw.th-fan .jy .sb2{background:linear-gradient(180deg,#37003c,#4d0a56);color:#fff;border-radius:0 0 6px 6px;padding:2px 7px;min-width:74%;text-align:center}
+.clw.th-fan .jy.empty .nm{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.clw.th-fan .jy.on svg{outline-color:#04f5ff}
+.clw.th-fan .jy.on .k3{filter:drop-shadow(0 0 2px #04f5ff) drop-shadow(0 0 6px #04f5ff) drop-shadow(0 5px 4px rgba(0,0,0,.4))}
+.clw.th-fan .jy .pp{background:#00ff85;color:#37003c}
+.clw.th-fan .bgc.c{background:#00ff85;color:#37003c;border:2px solid #37003c}
+.clw.th-fan .bgc.v{background:#fff;color:#37003c;border:2px solid #37003c}
+
+
+/* =====================================================================
+   CHAMPIONS LEAGUE  ->  UEFA CHAMPIONS LEAGUE
+   royal blue glass, starball mesh, light-blue stars, gold for winners
+   ===================================================================== */
+/* starball mesh (hexagons with a star in each) + sonar rings */
 .clw.th-ucl::before{
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15Z' fill='%23fff' fill-opacity='.012'/%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15ZM26 60V90' fill='none' stroke='%237fd4ff' stroke-opacity='.15' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/78px 135px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15Z' fill='%23fff' fill-opacity='.012'/%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15ZM26 60V90' fill='none' stroke='%237fd4ff' stroke-opacity='.15' stroke-width='1.2'/%3E%3Cpolygon points='26.0,22.5 27.9,27.4 33.1,27.7 29.0,31.0 30.4,36.1 26.0,33.2 21.6,36.1 23.0,31.0 18.9,27.7 24.1,27.4' fill='%23cfe9ff' fill-opacity='.22'/%3E%3C/svg%3E") 0 0/78px 135px,
     repeating-radial-gradient(circle at 94% -4%,transparent 0 70px,rgba(127,212,255,.08) 70px 72px);
-  -webkit-mask-image:
-    radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),
-    radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),
-    radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent);
-  mask-image:
-    radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),
-    radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),
-    radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent)}
-/* three stadium floodlight beams that slowly breathe */
+  -webkit-mask-image:radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent);
+  mask-image:radial-gradient(ellipse 75% 45% at 92% 6%,#000,transparent),radial-gradient(ellipse 60% 40% at 4% 96%,#000,transparent),radial-gradient(ellipse 45% 22% at 50% 52%,rgba(0,0,0,.28),transparent)}
+/* floodlight beams + brighter royal-blue mid-page */
 .clw.th-ucl::after{
   background:
     conic-gradient(from 152deg at 8% -8%,transparent 0 3deg,rgba(150,215,255,.22) 9deg,transparent 21deg 360deg),
     conic-gradient(from 190deg at 94% -8%,transparent 0 5deg,rgba(150,215,255,.18) 13deg,transparent 25deg 360deg),
-    conic-gradient(from 168deg at 50% -14%,transparent 0 3deg,rgba(255,255,255,.07) 8deg,transparent 15deg 360deg);
-  -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.6) 30%,transparent 78%);
-  mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.6) 30%,transparent 78%);
+    conic-gradient(from 168deg at 50% -14%,transparent 0 3deg,rgba(255,255,255,.07) 8deg,transparent 15deg 360deg),
+    radial-gradient(ellipse 120% 55% at 50% 32%,rgba(28,60,210,.38),transparent 70%);
   animation:uclBeam 11s ease-in-out infinite}
-@keyframes uclBeam{0%,100%{opacity:.65}50%{opacity:1}}
-
-/* ---------- 3. FANTASY: floodlit turf, pitch markings, brand corner ---------- */
-/* pitch markings: centre circle + halfway line (top), penalty area (bottom) */
-.clw.th-fan::before{
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Ccircle cx='340' cy='170' r='150' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='3'/%3E%3Ccircle cx='340' cy='170' r='7' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") right 0 top -50px/340px 340px no-repeat,
-    linear-gradient(90deg,transparent,rgba(255,255,255,.13) 55%,rgba(255,255,255,.13)) 0 119px/100% 3px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='330' viewBox='0 0 600 330'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.15' stroke-width='3'%3E%3Cpath d='M100 330V90H500V330'/%3E%3Cpath d='M215 330V220H385V330'/%3E%3Cpath d='M256.6 90A91 91 0 0 1 343.4 90'/%3E%3Cpath d='M265 330V318H335V330'/%3E%3C/g%3E%3Ccircle cx='300' cy='170' r='4.5' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") left 3% bottom 0/min(620px,94%) auto no-repeat}
-/* depth: checker mowing, sun sweep, vignette, and the orange/white/sky corner band */
-.clw.th-fan::after{
-  background:
-    linear-gradient(225deg,rgba(255,90,31,.30) 0 9%,transparent 9% 13%,rgba(255,255,255,.17) 13% 16%,transparent 16% 20%,rgba(127,212,255,.15) 20% 22%,transparent 22%) right top/380px 380px no-repeat,
-    linear-gradient(112deg,transparent 26%,rgba(255,255,255,.065) 42%,rgba(255,255,255,.015) 52%,transparent 64%),
-    radial-gradient(ellipse 125% 72% at 50% 46%,transparent 52%,rgba(0,28,14,.4)),
-    linear-gradient(180deg,transparent 82%,rgba(0,28,14,.32)),
-    repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 90px,rgba(255,255,255,.03) 90px 180px)}
-
-/* fantasy banner: spotlight + sunburst behind the jersey, turf dots */
-.pb.th-fan{background:
-  radial-gradient(ellipse 38% 150% at 85% 50%,rgba(255,209,102,.34),transparent 68%),
-  repeating-conic-gradient(from 0deg at 85% 50%,rgba(255,255,255,.055) 0 5deg,transparent 5deg 12deg),
-  radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.7px) 0 0/26px 26px,
-  repeating-linear-gradient(90deg,#0f5a37 0 90px,#116b41 90px 180px)}
-
-/* a little extra runway under the content so the pitch end / stadium glow is visible */
+@keyframes uclBeam{0%,100%{opacity:.7}50%{opacity:1}}
 .clw.th-ucl{padding-bottom:84px}
-.clw.th-fan{padding-bottom:120px}
 
-/* ---------- small screens + reduced motion ---------- */
+/* section headings carry a star */
+.clw.th-ucl .hd h2{display:flex;align-items:center;gap:12px}
+.clw.th-ucl .hd h2::before{content:"";width:.6em;aspect-ratio:1;flex:none;background:linear-gradient(180deg,#fff,#7fd4ff);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* underline tabs, like the UEFA site */
+.clw.th-ucl .tabs{gap:4px 28px;border-bottom:1px solid rgba(127,212,255,.22);margin-bottom:26px}
+.clw.th-ucl .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:12px 2px;margin-bottom:-1px;font:700 14px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9db0ff}
+.clw.th-ucl .tabs button[aria-selected=true]{background:transparent;color:#fff;border-bottom-color:#7fd4ff}
+.clw.th-ucl .tabs button:hover{color:#fff}
+
+/* group tables: glass navy, qualification stripe */
+.clw.th-ucl .ts{background:linear-gradient(180deg,rgba(16,34,130,.8),rgba(6,14,74,.88));border:1px solid rgba(127,212,255,.22);border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 18px 40px rgba(0,0,30,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.clw.th-ucl th{font:700 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8fa6ff;background:rgba(0,0,44,.4);border-bottom:1px solid rgba(127,212,255,.25)}
+.clw.th-ucl td{border-bottom:1px solid rgba(127,212,255,.1)}
+.clw.th-ucl tbody tr:last-child td{border-bottom:0}
+.clw.th-ucl td:first-child{border-left-color:#3b4aa8}
+.clw.th-ucl tr.top td:first-child{border-left-color:#7fd4ff;background:linear-gradient(90deg,rgba(127,212,255,.22),transparent)}
+.clw.th-ucl td.p{font:900 22px "Big Shoulders Display",sans-serif;color:#fff}
+.clw.th-ucl tr[data-go]:hover{background:rgba(127,212,255,.1)}
+.clw.th-ucl .key{color:#9db0ff}.clw.th-ucl .key::before{content:"";display:inline-block;width:14px;height:10px;margin-right:8px;border-left:5px solid #7fd4ff;background:rgba(127,212,255,.22);vertical-align:-1px}
+
+/* match cards: score box in the middle, light-blue edge */
+.clw.th-ucl .m{background:linear-gradient(100deg,rgba(18,38,146,.78),rgba(8,18,88,.88));border:1px solid rgba(127,212,255,.2);border-radius:14px;padding:16px 20px;position:relative;overflow:hidden}
+.clw.th-ucl .m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#7fd4ff,#3b5bff)}
+.clw.th-ucl .m .s{background:rgba(0,0,44,.6);border:1px solid rgba(127,212,255,.28);border-radius:10px;padding:6px 16px;color:#fff;font-size:30px}
+.clw.th-ucl .m .s small{text-transform:uppercase;letter-spacing:.12em;font-size:10px;color:#8fa6ff}
+.clw.th-ucl .day{color:#9db0ff}
+
+/* winners strip: gold on royal blue */
+.clw.th-ucl .chm{background:radial-gradient(ellipse 60% 140% at 90% 50%,rgba(255,200,87,.3),transparent 60%),linear-gradient(110deg,rgba(255,179,71,.2),rgba(30,60,200,.4)),#0b1560;border:1px solid rgba(255,200,87,.75);box-shadow:0 0 0 1px rgba(255,200,87,.2),0 20px 50px rgba(0,0,30,.5),0 0 60px rgba(255,170,60,.24)}
+.clw.th-ucl .chm .tag{background:linear-gradient(90deg,#ffe29a,#f0b83a);color:#2a1a00}
+
+/* knockouts */
+.clw.th-ucl .rd h3{font:800 14px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7fd4ff;padding-bottom:10px;border-bottom:1px solid rgba(127,212,255,.28)}
+.clw.th-ucl .km{background:linear-gradient(100deg,rgba(18,38,146,.78),rgba(8,18,88,.88));border:1px solid rgba(127,212,255,.22);border-left:4px solid #7fd4ff;border-radius:14px}
+.clw.th-ucl .kt.win{background:linear-gradient(90deg,rgba(127,212,255,.16),transparent)}
+.clw.th-ucl .kd{border-top-color:rgba(127,212,255,.25);color:#9db0ff}
+
 @media(max-width:700px){
   .clw.th-ucl::before{background-size:52px 90px,auto}
-  .clw.th-fan::after{background-size:240px 240px,auto,auto,auto,auto}
+  .clw.th-fan::after{background-size:260px 260px,auto,auto}
+  .clw.th-fan .ft.mid b{font-size:72px}
 }
 @media(prefers-reduced-motion:reduce){.clw.th-ucl::after{animation:none}}
 </style>
