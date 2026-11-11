@@ -94,8 +94,30 @@ app.delete("/api/:table/:id", admin, async (req, res, next) => {
 });
 
 /* --- Serve static files --- */
+const pub = path.join(dir, "public");
+
+/* Android app link (Digital Asset Links). express.static skips dot-folders by default,
+   so /.well-known must be allowed explicitly or assetlinks.json returns 404. */
+app.use(
+  "/.well-known",
+  express.static(path.join(pub, ".well-known"), {
+    dotfiles: "allow",
+    setHeaders: (res) => res.setHeader("Content-Type", "application/json"),
+  })
+);
+
 app.use("/players", express.static(path.join(dir, "players")));
-app.use(express.static(path.join(dir, "public")));
+
+app.use(
+  express.static(pub, {
+    setHeaders: (res, file) => {
+      /* the service worker must always revalidate, or new deploys never reach phones */
+      if (file.endsWith("sw.js")) res.setHeader("Cache-Control", "no-cache");
+      /* PWA manifest */
+      if (file.endsWith(".webmanifest")) res.setHeader("Content-Type", "application/manifest+json");
+    },
+  })
+);
 
 app.use((err, _req, res, _next) => {
   if (err.status) return res.status(err.status).json({ error: err.message });
