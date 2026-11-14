@@ -346,6 +346,8 @@ button.ft.mid{color:#fff}button.ft:hover{border-color:var(--org);transform:trans
 .hint{color:var(--mut);font-size:14px}.msg{font-weight:700;min-height:1.4em}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
 .demo{background:#fff3cd;color:#5c4400;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px;font-weight:700}
+.legal{max-width:760px;padding:8px 0 24px;line-height:1.7}.legal h3{font:800 24px "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:28px 0 8px}.legal p{margin:0 0 10px}.legal ul{margin:0 0 10px;padding-left:22px}.legal li{margin:4px 0}.legal a{color:var(--acc);font-weight:700}
+footer .fl{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:#9aa6d6}footer .fl a{margin:0;font-weight:500;text-decoration:underline}
 footer{margin-top:64px;background:var(--ink);color:#b9c4ee;padding:36px 0;font-size:14px;border-top:8px solid var(--org)}
 footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer .fb{display:flex;align-items:center;gap:16px}footer .logo{width:68px;height:70px}
@@ -427,7 +429,7 @@ nav ul::-webkit-scrollbar{display:none}
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
-<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div></footer>
+<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><a href="#/privacy">Privacy Policy</a></div></footer>
 
 <script>/* three.js r128 (MIT) inlined so the 3D kits never depend on a CDN */
 /**
@@ -971,7 +973,7 @@ function fanDraw(){const el=$("#fan");if(!el)return;
  if(FAN.tab!=="top"&&!tabs.some(t=>t[0]===FAN.tab))FAN.tab=tabs[0][0];
  const body=FAN.tab==="top"?fanTopTab():FAN.tab==="home"?fanHomeTab():FAN.tab==="team"?fanTeamTab():FAN.tab==="points"?fanPointsTab():FAN.tab==="board"?fanBoardTab():fanRulesTab();
  el.innerHTML=(FAN.demo?'<div class="demo">Preview with sample data: sign-in and saving are switched off here. You are looking at a sample manager.</div>':"")+
- (me?"":`<div class="fhero"><div><h2>Play fantasy K South</h2><p>Pick ${FAN.cfg.cfg.squad} players, beat your friends, and win the bragging rights. Free to play.</p></div><div id="gbtn"></div><p class="msg">${esc(FAN.msg)}</p></div>`)+
+ (me?"":`<div class="fhero"><div><h2>Play fantasy K South</h2><p>Pick ${FAN.cfg.cfg.squad} players, beat your friends, and win the bragging rights. Free to play.</p></div><div id="gbtn"></div><p class="hint" style="flex-basis:100%">By signing in you agree to our <a href="#/privacy">Privacy Policy</a>.</p><p class="msg">${esc(FAN.msg)}</p></div>`)+
  `<div class="tabs" id="ft">${tabs.map(([k,l])=>`<button role="tab" data-act="tab" data-k="${k}" aria-selected="${FAN.tab===k}">${l}</button>`).join("")}</div>${body}`;
  if(FAN.mk)marketList();if(!me)fanGoogle()}
 function fanGoogle(){const el=$("#gbtn");if(!el||FAN.demo||!FAN.cfg.googleClientId)return;
@@ -1023,7 +1025,62 @@ async function fanAdmin(){const A=$("#ad"),def={GK:4500,DEF:4500,MID:5000,FWD:55
   $("#fm").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const n=prompt("New team name");if(n)run(async()=>{await api("PUT","/fantasy/admin/users/"+encodeURIComponent(b.dataset.r),{teamName:n});await draw()},"Renamed.")});
   $("#fm").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{if(confirm("Remove this manager and their team?"))run(async()=>{await api("DELETE","/fantasy/admin/users/"+encodeURIComponent(b.dataset.x));await draw()},"Removed.")})}catch(e){$("#fm").innerHTML='<p class="hint">Fantasy isn\'t switched on, or you need to sign in again.</p>'}};draw()}
 
+/* Privacy policy: change these two values, nothing else needs editing */
+const PRIV={email:"mattkwen@gmail.com",updated:"14 November 2026"};
 const P={
+privacy(){const em=`<a href="mailto:${esc(PRIV.email)}">${esc(PRIV.email)}</a>`;
+ return banner("PRIVACY","Privacy Policy","How K South League collects, uses and protects your information.",null,null,"")+`<main class="w"><article class="legal">
+<p class="hint">Last updated: ${esc(PRIV.updated)}</p>
+<h3>1. Who we are</h3>
+<p>K South League is a local 7-a-side football league based in Embakasi West, Nairobi, Kenya. This website shows fixtures, results, tables, stats and news, and runs the free Fantasy game and Team of the Week voting. K South League is the data controller for the information described below. Contact: ${em}.</p>
+<h3>2. What we collect</h3>
+<p>You can read the league pages without giving us anything. We only collect personal information if you sign in to Fantasy or Team of the Week:</p>
+<ul>
+<li><b>Sign-in details from Google:</b> your name and email address. We never see or store your Google password.</li>
+<li><b>What you create on the site:</b> your fantasy team name, your squad, captain and vice-captain, chips, and your Team of the Week votes.</li>
+<li><b>Technical data:</b> a sign-in token kept in your browser so you stay signed in, and basic server logs (such as IP address, browser type and the time of requests) kept by our hosting provider for security and troubleshooting.</li>
+</ul>
+<p>Fantasy is free. We do not collect payment details, and we do not collect precise location, contacts or photos.</p>
+<h3>3. How we use it</h3>
+<ul>
+<li>To create and run your Fantasy account, score your team and show the leaderboard.</li>
+<li>To count Team of the Week votes and stop duplicate voting.</li>
+<li>To contact you about your account or the game when necessary (for example a problem with your team or a prize).</li>
+<li>To keep the site secure and fix problems.</li>
+</ul>
+<p>We process this information because you chose to sign in and take part (your consent and the service you asked for). We do not use it for advertising and we do not sell it.</p>
+<h3>4. What other people can see</h3>
+<p>Your fantasy team name, squad and points may be shown to other players on the leaderboard. Your email address is not shown on public pages. League administrators can see manager names and team names so they can run the game.</p>
+<h3>5. Who we share it with</h3>
+<p>We only use service providers needed to run the site:</p>
+<ul>
+<li><b>Google:</b> Google Sign-In, and Google Fonts, which loads fonts and so receives your IP address when a page loads.</li>
+<li><b>Our hosting and database providers:</b> they store the site and its data on our behalf and may process it on servers outside Kenya. We only use providers that apply appropriate safeguards, as the Kenya Data Protection Act 2019 requires.</li>
+</ul>
+<p>We may also disclose information if the law requires it. We do not sell or rent your information.</p>
+<h3>6. Cookies and browser storage</h3>
+<p>We do not use advertising or tracking cookies. The site saves a sign-in token in your browser's local storage so you stay signed in; signing out removes it. Google may set its own cookies when you use Google Sign-In, under its own privacy policy.</p>
+<h3>7. How long we keep it</h3>
+<p>We keep your account information while your Fantasy account exists. If you delete your account, your account and fantasy team are removed. Ask us if you also want your Team of the Week votes removed. We may keep limited records where the law requires it.</p>
+<h3>8. Your rights</h3>
+<p>Under the Kenya Data Protection Act, 2019 you have the right to:</p>
+<ul>
+<li>know what personal information we hold about you and get a copy;</li>
+<li>ask us to correct information that is wrong or out of date;</li>
+<li>ask us to delete your information;</li>
+<li>object to, or ask us to restrict, how we use it, and withdraw your consent at any time;</li>
+<li>receive your information in a common format (data portability).</li>
+</ul>
+<p>The quickest way to delete your account is the <b>Delete my account</b> button on the <a href="#/fantasy">Fantasy</a> page after you sign in. For anything else, email ${em} and we will reply within a reasonable time, and within the period the law sets. If you are not happy with our response, you can complain to the Office of the Data Protection Commissioner of Kenya at <a href="https://www.odpc.go.ke" target="_blank" rel="noopener">www.odpc.go.ke</a>.</p>
+<h3>9. Security</h3>
+<p>We use secure connections (HTTPS), restrict admin access with a password, and limit who can see account data. No website is completely secure, so we cannot guarantee absolute security, but we take reasonable steps to protect your information.</p>
+<h3>10. Children</h3>
+<p>Fantasy and Team of the Week need a Google account, so they are not for children under 13. If you are under 18, please use them only with the permission of a parent or guardian.</p>
+<h3>11. Changes to this policy</h3>
+<p>We may update this policy from time to time. The date at the top shows when it was last changed. If we make a significant change, we will say so on the site.</p>
+<h3>12. Contact</h3>
+<p>Questions about your privacy: ${em}</p>
+</article></main>`},
 home(){const up=upcoming(),nd=up[0]?.date,S=standings(),pr=D.site.promo;
  return `<header class="pb hero" data-g=""><svg class="pitch" viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="6" fill="#fff"/><path d="M0 200h400"/></svg><div class="w hg"><div><h1>Seven a side. All the noise.</h1><p>Fixtures, results, tables and news from the K South League in Embakasi West, updated every matchday.</p><div class="list" style="max-width:640px;margin-top:30px"><div class="day" style="color:#7fd4ff;margin:0">${nd?"Next matchday: "+fmtDay(nd):"No fixtures scheduled yet"}</div>${up.filter(f=>f.date===nd).map(mrow).join("")}</div></div><div class="logo big" role="img" aria-label="K South League crest, Embakasi West, est. 2024"></div></div></header>${ribbon()}
 <main class="w"><section><div class="hd"><h2>Top of the table</h2><a href="#/table">Full table</a></div>${tableHTML(S.slice(0,3))}</section>
@@ -1195,7 +1252,7 @@ function twDraw(){const el=$("#tw");if(!el)return;const d=TW.d;
  const n=TW.wk,w=d.weeks[n],open=!!(w&&w.open);if(TW.selWk!==n){TW.sel=new Set((w&&w.mine)||[]);TW.selWk=n}
  let h=`<div class="wkbar" role="navigation" aria-label="Gameweeks">${wk.map(x=>`<a href="#/totw" data-w="${x}" class="${x===n?"on":""}${d.weeks[x]&&!d.weeks[x].open?" done":""}">${x}</a>`).join("")}</div>`;
  if(!w)h+=`<div class="empty">Voting for Gameweek ${n} hasn't opened yet.</div>`;
- else if(open){h+=`<div class="hd"><h2>Gameweek ${n}: vote now</h2><span class="dt" style="margin:0 0 6px">${w.voters||0} vote${w.voters===1?"":"s"} so far</span></div><p class="hint" style="margin-bottom:6px">Pick 1 goalkeeper, 2 defenders, 3 midfielders and 1 forward from the players who played.</p>`+(d.demo?'<p class="hint">Preview only. Votes are not saved until the backend is connected.</p>':"")+(!d.demo&&!FAN.tok?'<p style="margin:14px 0">Sign in with Google to vote. It is the same account as Fantasy.</p><div id="tw-g"></div>':twBallot(n)+`<div class="row" style="margin-top:18px;align-items:center"><button class="btn" id="tw-send">${w.mine?"Update my vote":"Submit my vote"}</button><span>${TW.sel.size} of 7 picked</span></div>`)+`<p class="msg">${esc(TW.msg)}</p>`}
+ else if(open){h+=`<div class="hd"><h2>Gameweek ${n}: vote now</h2><span class="dt" style="margin:0 0 6px">${w.voters||0} vote${w.voters===1?"":"s"} so far</span></div><p class="hint" style="margin-bottom:6px">Pick 1 goalkeeper, 2 defenders, 3 midfielders and 1 forward from the players who played.</p>`+(d.demo?'<p class="hint">Preview only. Votes are not saved until the backend is connected.</p>':"")+(!d.demo&&!FAN.tok?'<p style="margin:14px 0">Sign in with Google to vote. It is the same account as Fantasy. By signing in you agree to our <a href="#/privacy">Privacy Policy</a>.</p><div id="tw-g"></div>':twBallot(n)+`<div class="row" style="margin-top:18px;align-items:center"><button class="btn" id="tw-send">${w.mine?"Update my vote":"Submit my vote"}</button><span>${TW.sel.size} of 7 picked</span></div>`)+`<p class="msg">${esc(TW.msg)}</p>`}
  else h+=`<div class="hd"><h2>Team of the Week: Gameweek ${n}</h2><span class="dt" style="margin:0 0 6px">${w.voters||0} vote${w.voters===1?"":"s"}</span></div>`+twLineup(n,w);
  el.innerHTML=h;if(open&&!d.demo&&!FAN.tok)twGoogle()}
 async function twGoogle(){const el=$("#tw-g");if(!el)return;try{if(!FAN.cfg)FAN.cfg=await fapi("GET","/config")}catch(e){el.textContent="Sign-in is unavailable right now.";return}
