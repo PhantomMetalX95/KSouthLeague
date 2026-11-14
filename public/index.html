@@ -268,6 +268,9 @@ th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th.srt{color:var(
 .kt{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:700;opacity:.8}.kt+.kt{border-top:1px solid var(--line)}
 .kt span{flex:1}.kt b{font:900 28px "Big Shoulders Display",sans-serif}.kt small{font:500 12px Archivo,sans-serif;color:var(--mut);margin-left:3px}
 .kt.win{opacity:1;color:#fff}.kt.win b{color:#7fd4ff}
+.kt em{font:700 17px Archivo,sans-serif;font-style:normal;min-width:36px;text-align:center}.kt.win em{color:#fff}.kt b{min-width:36px;text-align:center}
+.kh{display:flex;gap:10px;padding:6px 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.kh span{flex:1}.kh em,.kh b{min-width:36px;text-align:center;font:600 11px Archivo,sans-serif;font-style:normal}
+.km.tie .kt .cr,.km.tie .kt img{flex:none}
 .kd{border-top:1px dashed var(--line);color:var(--mut);font-size:12px;padding:6px 0 4px}
 .chm{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:18px;padding:22px 28px;margin-bottom:26px;background:linear-gradient(110deg,rgba(255,179,71,.25),rgba(127,212,255,.12)),var(--card);border:1px solid rgba(255,179,71,.6);box-shadow:0 0 40px rgba(255,140,60,.18)}
 .chm .trophy{width:84px;flex:none}.chm h2{font-size:clamp(40px,7vw,70px);margin-top:6px}.chm .gb{margin-left:auto;width:110px;height:110px}
@@ -458,9 +461,10 @@ DEF.glory=[{id:"g2025",season:"2025/26",champion:"t2",champion_name:"",runner_up
  pairs.forEach(([x,y],r)=>["A","B"].forEach((g,i)=>cl.push({id:"c"+(++n),stage:"Group "+g,home:G[g][x],away:G[g][y],date:days[r],time:["09:00","10:00"][i],venue:V,hg:Math.floor(rnd()*4),ag:Math.floor(rnd()*3),ph:null,pa:null})));
  const rank=g=>{const S=Object.fromEntries(G[g].map(id=>[id,{id,pts:0,gd:0,gf:0}]));cl.filter(m=>m.stage==="Group "+g).forEach(m=>{S[m.home].gf+=m.hg;S[m.away].gf+=m.ag;S[m.home].gd+=m.hg-m.ag;S[m.away].gd+=m.ag-m.hg;if(m.hg>m.ag)S[m.home].pts+=3;else if(m.hg<m.ag)S[m.away].pts+=3;else{S[m.home].pts++;S[m.away].pts++}});return Object.values(S).sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf).map(x=>x.id)};
  const ra=rank("A"),rb=rank("B");
- const semi=(h,a,t,hg,ag)=>({id:"c"+(++n),stage:"Semi-final",home:h,away:a,date:"2026-11-28",time:t,venue:V,hg,ag,ph:null,pa:null});
- const s1=semi(ra[0],rb[1],"09:00",2,1),s2=semi(rb[0],ra[1],"10:30",1,2);cl.push(s1,s2);
- cl.push({id:"c"+(++n),stage:"Final",home:s1.hg>s1.ag?s1.home:s1.away,away:s2.hg>s2.ag?s2.home:s2.away,date:"2026-12-05",time:"11:00",venue:V,hg:2,ag:2,ph:4,pa:3});
+ const semi=(h,a,d,t,hg,ag)=>({id:"c"+(++n),stage:"Semi-final",home:h,away:a,date:d,time:t,venue:V,hg,ag,ph:null,pa:null});
+ /* two legs each: 1st leg 28 Nov, 2nd leg 5 Dec (home and away swap). Aggregates: A1 3-2 B2, B1 1-2 A2 */
+ cl.push(semi(ra[0],rb[1],"2026-11-28","09:00",2,1),semi(rb[0],ra[1],"2026-11-28","10:30",1,2),semi(rb[1],ra[0],"2026-12-05","09:00",1,1),semi(ra[1],rb[0],"2026-12-05","10:30",0,0));
+ cl.push({id:"c"+(++n),stage:"Final",home:null,away:null,date:"2026-12-12",time:"11:00",venue:V,hg:2,ag:2,ph:4,pa:3});
  DEF.cl=cl;DEF.site.cl.groups=G})();
 
 
@@ -553,6 +557,20 @@ const glCard=(g,first)=>{const c=champ(g);return `<article class="gl ${first?"fi
 const clSort=(a,b)=>(STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage))||(a.date||"9").localeCompare(b.date||"9")||(a.time||"").localeCompare(b.time||"");
 function clWinner(m){if(!played(m)||!m.home||!m.away)return null;if(+m.hg>+m.ag)return m.home;if(+m.ag>+m.hg)return m.away;if(m.ph!=null&&m.pa!=null)return +m.ph>+m.pa?m.home:+m.pa>+m.ph?m.away:null;return null}
 const clCfg=()=>D.site.cl||{};
+/* ---- two-legged semi-finals ----
+   No new fields: a tie is two "Semi-final" matches between the same two teams with home/away swapped.
+   The earlier date/time is the 1st leg, the later one the 2nd leg. Level on aggregate? Penalties are entered on the 2nd leg. */
+const semiLegs=()=>[...D.cl].filter(m=>m.stage==="Semi-final").sort(clSort);
+function clTies(L){const used=new Set(),ties=[];L.forEach(m=>{if(used.has(m.id))return;used.add(m.id);const o=m.home&&m.away?L.find(x=>!used.has(x.id)&&x.home===m.away&&x.away===m.home):null;if(o)used.add(o.id);ties.push(o?[m,o]:[m])});return ties}
+function tieAgg(t){if(t.length<2||!played(t[0])||!played(t[1]))return null;return {x:t[0].home,y:t[0].away,gx:+t[0].hg+ +t[1].ag,gy:+t[0].ag+ +t[1].hg}}
+function tieWinner(t){if(t.length<2)return clWinner(t[0]);const g=tieAgg(t);if(!g)return null;if(g.gx>g.gy)return g.x;if(g.gy>g.gx)return g.y;const b=t[1];if(b.ph!=null&&b.pa!=null)return +b.ph>+b.pa?b.home:+b.pa>+b.ph?b.away:null;return null}
+/* the Final fills itself in: once both semi-final ties are decided (2 legs played), their winners take the Final's empty home/away slots.
+   If no Final match exists yet, a blank one is shown. Teams typed into a Final in Admin are never overwritten. */
+function clFill(src){const L=src.map(m=>({...m})),ties=clTies(L.filter(m=>m.stage==="Semi-final").sort(clSort));if(!ties.length)return L;
+ const w=ties.map(t=>t.length===2?tieWinner(t):null);let fin=L.filter(m=>m.stage==="Final");
+ if(!fin.length){const v={id:"final-auto",stage:"Final",home:null,away:null,date:"",time:"",venue:V,hg:null,ag:null,ph:null,pa:null};L.push(v);fin=[v]}
+ fin.forEach(m=>{if(!m.home&&w[0])m.home=w[0];if(!m.away&&w[1])m.away=w[1]});return L}
+function clLeg(m){if(m.stage!=="Semi-final"||!m.home||!m.away)return "";const S=semiLegs(),o=S.find(x=>x!==m&&x.home===m.away&&x.away===m.home);if(!o)return "";return S.indexOf(m)<S.indexOf(o)?"1st leg":"2nd leg"}
 /* a group's teams: the ones picked in Admin > Banners, or (if none picked) the teams found in its matches */
 function clGrpTeams(g){const cfg=((clCfg().groups||{})[g]||[]).filter(hasTeam);if(cfg.length)return cfg;const ids=[];D.cl.filter(m=>m.stage==="Group "+g).forEach(m=>[m.home,m.away].forEach(id=>{if(hasTeam(id)&&!ids.includes(id))ids.push(id)}));return ids}
 function clStand(g){const S=clGrpTeams(g).map(id=>({t:T(id),p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,f:[]})),ix=Object.fromEntries(S.map(s=>[s.t.id,s]));
@@ -564,16 +582,20 @@ function clGrpDone(g){const n=clGrpTeams(g).length;return n>1&&D.cl.filter(m=>m.
 function clQual(){const q={};GRPS.forEach(g=>{const S=clStand(g),ok=clGrpDone(g);q[g]=[ok?S[0].t.id:null,ok?S[1].t.id:null]});return q}
 const koCard=m=>{const w=clWinner(m),pl=played(m),one=(id,g,p)=>{const t=T(id);return `<div class="kt ${w&&w===id?"win":""}">${crest(t)}<span>${id?esc(t.name):"To be confirmed"}</span><b>${pl?g:""}${pl&&p!=null&&+m.hg===+m.ag?`<small>(${p})</small>`:""}</b></div>`};
  return `<div class="km">${one(m.home,m.hg,m.ph)}${one(m.away,m.ag,m.pa)}<div class="kd">${m.date?fmtDay(m.date):"Date to be confirmed"}${m.time?" · "+esc(m.time):""}</div></div>`};
-const clRow=m=>{const a=T(m.home),b=T(m.away),pl=played(m),pen=pl&&m.ph!=null&&m.pa!=null?` (${m.ph}-${m.pa} pens)`:"";return `<div class="m"><div class="t">${crest(a)}${m.home?esc(a.name):"To be confirmed"}</div><div class="s">${pl?m.hg+" - "+m.ag:esc(m.time||"TBC")}<small>${pl?"Full time"+pen:esc(m.venue||"")}</small></div><div class="t">${m.away?esc(b.name):"To be confirmed"}${crest(b)}</div></div>`};
+const tieCard=t=>{if(t.length<2)return koCard(t[0]);const [a,b]=t,g=tieAgg(t),w=tieWinner(t),lvl=g&&g.gx===g.gy&&b.ph!=null&&b.pa!=null;
+ const row=(id,s1,s2,ag,pen)=>{const tm=T(id);return `<div class="kt ${w&&w===id?"win":""}">${crest(tm)}<span>${esc(tm.name)}</span><em>${played(a)?s1:"-"}</em><em>${played(b)?s2:"-"}</em><b>${g?ag:""}${lvl?`<small>(${pen})</small>`:""}</b></div>`};
+ const dt=(l,m)=>`${l}: ${m.date?fmtDay(m.date):"Date to be confirmed"}${m.time?" · "+esc(m.time):""}`;
+ return `<div class="km tie"><div class="kh"><span></span><em>1st leg</em><em>2nd leg</em><b>Agg</b></div>${row(a.home,a.hg,b.ag,g&&g.gx,b.pa)}${row(a.away,a.ag,b.hg,g&&g.gy,b.ph)}<div class="kd">${dt("1st leg",a)}<br>${dt("2nd leg",b)}</div></div>`};
+const clRow=m=>{const a=T(m.home),b=T(m.away),pl=played(m),pen=pl&&m.ph!=null&&m.pa!=null?` (${m.ph}-${m.pa} pens)`:"";return `<div class="m"><div class="t">${crest(a)}${m.home?esc(a.name):"To be confirmed"}</div><div class="s">${pl?m.hg+" - "+m.ag:esc(m.time||"TBC")}<small>${clLeg(m)?clLeg(m)+" · ":""}${pl?"Full time"+pen:esc(m.venue||"")}</small></div><div class="t">${m.away?esc(b.name):"To be confirmed"}${crest(b)}</div></div>`};
 let CV="table";
 const koSlot=(label,id)=>{const t=T(id);return `<div class="kt">${id?crest(t):'<span class="cr">?</span>'}<span>${id?esc(t.name):label}</span></div>`};
-function drawCl(){const el=$("#cv");if(!el)return;const L=[...D.cl].sort(clSort);let h="";
+function drawCl(){const el=$("#cv");if(!el)return;const L=[...clFill(D.cl)].sort(clSort);let h="";
  if(CV==="table"){h=GRPS.map(g=>{const S=clStand(g),ms=L.filter(m=>m.stage==="Group "+g);
-   return `<div class="hd" style="${g==="A"?"":"margin-top:30px"}"><h2>Group ${g}</h2></div>${S.length?(S.some(s=>s.p)?tableHTML(S,2):`<div class="ts"><table><thead><tr><th>#</th><th>Team</th></tr></thead><tbody>${S.map((s,i)=>`<tr class="${i<2?"top":""}" data-go="#/team/${esc(s.t.id)}"><td>${i+1}</td><td><div class="tm">${crest(s.t)}${esc(s.t.name)}</div></td></tr>`).join("")}</tbody></table></div>`):'<p class="hint">Teams for this group will appear here.</p>'}${ms.length?`<div class="list" style="margin-top:14px">${ms.map(clRow).join("")}</div>`:""}`}).join("")+`<p class="key">Each team plays the other two teams in its group once. The top 2 in each group go through to the semi-finals.</p>`}
+   return `<div class="hd" style="${g==="A"?"":"margin-top:30px"}"><h2>Group ${g}</h2></div>${S.length?(S.some(s=>s.p)?tableHTML(S,2):`<div class="ts"><table><thead><tr><th>#</th><th>Team</th></tr></thead><tbody>${S.map((s,i)=>`<tr class="${i<2?"top":""}" data-go="#/team/${esc(s.t.id)}"><td>${i+1}</td><td><div class="tm">${crest(s.t)}${esc(s.t.name)}</div></td></tr>`).join("")}</tbody></table></div>`):'<p class="hint">Teams for this group will appear here.</p>'}${ms.length?`<div class="list" style="margin-top:14px">${ms.map(clRow).join("")}</div>`:""}`}).join("")+`<p class="key">Each team plays the other two teams in its group once. The top 2 in each group go through to the semi-finals, which are played over two legs.</p>`}
  else if(CV==="ko"){const st=STAGES.filter(s=>!/^Group /.test(s)&&L.some(m=>m.stage===s));
-  if(st.length)h=`<div class="hd"><h2>Knockouts</h2></div><div class="bracket">${st.map(s=>`<div class="rd"><h3>${s}</h3>${L.filter(m=>m.stage===s).map(koCard).join("")}</div>`).join("")}</div>`;
-  else{const q=clQual(),pair=(a,b)=>`<div class="km">${koSlot("Winner Group "+a[0],q[a[0]][0])}${koSlot("Runner-up Group "+b[0],q[b[0]][1])}<div class="kd">Date to be confirmed</div></div>`;
-   h=`<div class="hd"><h2>Knockouts</h2></div><div class="bracket"><div class="rd"><h3>Semi-final</h3>${pair("A","B")}${`<div class="km">${koSlot("Winner Group B",q.B[0])}${koSlot("Runner-up Group A",q.A[1])}<div class="kd">Date to be confirmed</div></div>`}</div></div><p class="hint" style="margin-top:12px">Winner of Group A plays the runner-up of Group B, and winner of Group B plays the runner-up of Group A. Teams appear here once their group is finished.</p>`}}
+  if(st.length)h=`<div class="hd"><h2>Knockouts</h2></div><div class="bracket">${st.map(s=>`<div class="rd"><h3>${s}</h3>${s==="Semi-final"?clTies(L.filter(m=>m.stage===s)).map(tieCard).join(""):L.filter(m=>m.stage===s).map(koCard).join("")}</div>`).join("")}</div>`;
+  else{const q=clQual(),pair=(a,b)=>`<div class="km">${koSlot("Winner Group "+a[0],q[a[0]][0])}${koSlot("Runner-up Group "+b[0],q[b[0]][1])}<div class="kd">1st and 2nd leg dates to be confirmed</div></div>`;
+   h=`<div class="hd"><h2>Knockouts</h2></div><div class="bracket"><div class="rd"><h3>Semi-final</h3>${pair("A","B")}${`<div class="km">${koSlot("Winner Group B",q.B[0])}${koSlot("Runner-up Group A",q.A[1])}<div class="kd">1st and 2nd leg dates to be confirmed</div></div>`}</div><div class="rd"><h3>Final</h3><div class="km">${koSlot("Winner semi-final 1",null)}${koSlot("Winner semi-final 2",null)}<div class="kd">Date to be confirmed</div></div></div></div><p class="hint" style="margin-top:12px">Winner of Group A plays the runner-up of Group B, and winner of Group B plays the runner-up of Group A. Each semi-final is played over two legs (1st and 2nd leg) and the aggregate score decides who goes through. The two winners go straight into the Final. Teams appear here once their group is finished.</p>`}}
  else{const used=[...STAGES,...new Set(L.map(m=>m.stage))].filter((s,i,a)=>a.indexOf(s)===i);h=used.filter(s=>L.some(m=>m.stage===s)).map(s=>`<div class="hd" style="margin-top:22px"><h2>${esc(s)}</h2></div><div class="list">${L.filter(m=>m.stage===s).map(clRow).join("")}</div>`).join("")||'<p class="hint">No matches yet.</p>'}
  el.innerHTML=h;el.querySelectorAll("tr[data-go]").forEach(tr=>tr.onclick=()=>location.hash=tr.dataset.go)}
 function clInit(){document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{CV=b.dataset.cv;document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-selected",x===b));drawCl()});drawCl()}
@@ -1032,8 +1054,8 @@ glory(){const L=[...D.glory].sort((a,b)=>String(b.season).localeCompare(String(a
  const most=Object.values(cnt).sort((a,b)=>b.n-a.n||a.c.name.localeCompare(b.c.name));
  return B+`<main class="w"><section><div class="hd"><h2>Most titles</h2></div><div class="gtitles">${most.map(m=>`<div class="gt" style="--c:${esc(m.c.c)}">${crest(m.c)}<span>${esc(m.c.name)}</span><b>${m.n}</b></div>`).join("")}</div></section>
  <section><div class="hd"><h2>Roll of honour</h2></div><div class="gl-list">${L.map((g,i)=>glCard(g,i===0)).join("")}</div></section></main>`},
-champions(){const cs=D.site.cl||{},L=D.cl,
-  B=banner("UCL","Champions League",(cs.season?cs.season+"  ·  ":"")+"The league's own cup: two groups of three, then semi-finals and a final.",null,null,"th-ucl",STARBALL);
+champions(){const cs=D.site.cl||{},L=clFill(D.cl),
+  B=banner("UCL","Champions League",(cs.season?cs.season+"  ·  ":"")+"The league's own cup: two groups of three, then two-legged semi-finals and a final.",null,null,"th-ucl",STARBALL);
  if(!L.length)return B+`<div class="clw th-ucl"><main class="w"><section><div class="empty">The K.South Champions League Draw is Coming Soon.</div></section></main></div>`;
  const fin=[...L].filter(m=>m.stage==="Final"&&clWinner(m))[0],cw=fin?T(clWinner(fin)):null;
  const hero=cw?`<div class="chm" style="--c:${esc(cw.c)}">${TROPHY}<div><span class="tag">${esc(cs.season||"")} Champions League winners</span><h2>${esc(cw.name)}</h2></div>${glBadge(cw)}</div>`:"";
@@ -1080,8 +1102,15 @@ FORMS.glory={col:"glory",one:"past winner",f:[["season","Season (e.g. 2025/26)",
  def:()=>({}),src:()=>[...D.glory].sort((a,b)=>String(b.season).localeCompare(String(a.season),undefined,{numeric:true})),lab:g=>g.season+": "+champ(g).name,
  chk:v=>!v.season?"Add the season.":!v.champion&&!v.champion_name?"Pick the champion team, or type a name.":"",id:v=>"g"+v.season.replace(/[^a-z0-9]+/gi,"").toLowerCase().slice(0,20)+Date.now().toString(36).slice(-3)};
 FORMS.cl={col:"cl",one:"match",f:[["stage","Stage","sel",STAGES.map(s=>[s,s])],["home","Home team","team0"],["away","Away team","team0"],["date","Date","date"],["time","Kick-off","time"],["venue","Venue","text"],["hg","Home goals (blank until played)","num"],["ag","Away goals","num"],["ph","Penalties home (only if level)","num"],["pa","Penalties away","num"]],
- def:()=>({stage:"Group A",time:"09:00",venue:V}),src:()=>[...D.cl].sort(clSort),lab:m=>`${m.stage}: ${m.home?T(m.home).short:"TBC"} ${played(m)?m.hg+"-"+m.ag:"v"} ${m.away?T(m.away).short:"TBC"}${m.date?" ("+fmtDay(m.date)+")":""}`,
- chk:v=>{const e=v.home&&v.home===v.away?"A team can't play itself.":(v.hg===null)!==(v.ag===null)?"Fill in both scores or neither.":(v.ph===null)!==(v.pa===null)?"Fill in both penalty scores or neither.":v.ph!==null&&v.hg!==v.ag?"Penalties only apply when the score is level.":"";if(e)return e;const gm=/^Group ([AB])$/.exec(v.stage||"");if(gm){const cfg=((D.site.cl||{}).groups||{})[gm[1]]||[];if(cfg.length&&((v.home&&!cfg.includes(v.home))||(v.away&&!cfg.includes(v.away))))return"Both teams must be in Group "+gm[1]+" (set the groups under Banners).";if(/^Group/.test(v.stage)&&v.ph!==null)return"Group matches can end level, so no penalties."}return""},id:v=>rid("c")};
+ def:()=>({stage:"Group A",time:"09:00",venue:V}),src:()=>[...D.cl].sort(clSort),lab:m=>`${m.stage}${clLeg(m)?" ("+clLeg(m)+")":""}: ${m.home?T(m.home).short:"TBC"} ${played(m)?m.hg+"-"+m.ag:"v"} ${m.away?T(m.away).short:"TBC"}${m.date?" ("+fmtDay(m.date)+")":""}`,
+ chk:v=>{const e=v.home&&v.home===v.away?"A team can't play itself.":(v.hg===null)!==(v.ag===null)?"Fill in both scores or neither.":(v.ph===null)!==(v.pa===null)?"Fill in both penalty scores or neither.":v.ph!==null&&v.stage!=="Semi-final"&&v.hg!==v.ag?"Penalties only apply when the score is level.":"";if(e)return e;
+ if(v.stage==="Semi-final"){if(!v.date)return "Set a date: the earlier date is the 1st leg and the later date is the 2nd leg.";
+  if(v.home&&v.away){const pr=D.cl.filter(x=>x.id!==EID&&x.stage==="Semi-final"&&((x.home===v.home&&x.away===v.away)||(x.home===v.away&&x.away===v.home)));
+   if(pr.length>=2)return "That semi-final already has two legs.";
+   if(pr.some(x=>x.home===v.home))return "For the 2nd leg, swap the home and away teams from the 1st leg.";
+   if(v.ph!==null){const o=pr[0];if(!o||!played(o)||v.hg===null)return "Enter both legs' scores first: penalties only apply when the aggregate is level.";if(v.hg+ +o.ag!==v.ag+ +o.hg)return "Penalties only apply when the aggregate score is level."}}
+  else if(v.ph!==null)return "Pick both teams before entering penalties."}
+ const gm=/^Group ([AB])$/.exec(v.stage||"");if(gm){const cfg=((D.site.cl||{}).groups||{})[gm[1]]||[];if(cfg.length&&((v.home&&!cfg.includes(v.home))||(v.away&&!cfg.includes(v.away))))return"Both teams must be in Group "+gm[1]+" (set the groups under Banners).";if(/^Group/.test(v.stage)&&v.ph!==null)return"Group matches can end level, so no penalties."}return""},id:v=>rid("c")};
 function adminTab(){const k=AT,A=$("#ad");
  if(k==="stats"){msheet();return}
  if(k==="fan"){fanAdmin();return}
