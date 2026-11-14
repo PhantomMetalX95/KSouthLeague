@@ -429,7 +429,7 @@ nav ul::-webkit-scrollbar{display:none}
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
-<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a><a href="#/admin" id="adl" style="color:#7fd4ff" hidden>Admin</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><a href="#/privacy">Privacy Policy</a></div></footer>
+<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><a href="#/privacy">Privacy Policy</a></div></footer>
 
 <script>/* three.js r128 (MIT) inlined so the 3D kits never depend on a CDN */
 /**
@@ -1306,7 +1306,7 @@ addEventListener("hashchange",()=>route(true));
 (async()=>{try{const d=await api("GET","/data");if(!Array.isArray(d.teams))throw 0;D={teams:d.teams,fixtures:d.fixtures||[],news:d.news||[],players:d.players||[],stats:d.stats||[],glory:d.glory||[],cl:d.cl||[],site:{...DEF.site,...(d.site||{})}};MODE="live";if(TOKEN){try{await api("GET","/me")}catch(e){if(e.status===401)setTok(null)}}}
  catch(e){if(e&&e.status>=500){MODE="error";D={teams:[],fixtures:[],news:[],players:[],stats:[],glory:[],cl:[],site:{}}}
   else{D={teams:DEF.teams,fixtures:DEF.fixtures,news:DEF.news,players:DEF.players,stats:DEF.stats,glory:DEF.glory,cl:DEF.cl,site:DEF.site};MODE="demo"}}
- $("#adl").hidden=MODE!=="live";ann();try{await Promise.race([K3.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}route(true)})();
+ ann();try{await Promise.race([K3.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}route(true)})();
 </script>
 </body>
 </html>
