@@ -1216,7 +1216,7 @@ function instBar(force){if(!instCan()||(!force&&instDismissed()))return;const ol
 addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();instEvt=ev;instFooter();setTimeout(()=>instBar(false),15000)});
 addEventListener("appinstalled",()=>{instEvt=null;const b=document.querySelector(".inst");if(b)b.remove();instFooter()});
 /* Android app: after you upload the .apk next to index.html, set this to "/k-south-league.apk" (leave "" to hide the download link) */
-const APK_URL="";
+const APK_URL="/k-south-league.apk";
 /* Privacy policy: change these two values, nothing else needs editing */
 const PRIV={email:"mattkwen@gmail.com",updated:"16 November 2026"};
 const P={
