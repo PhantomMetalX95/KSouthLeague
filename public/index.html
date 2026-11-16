@@ -122,7 +122,7 @@ nav li a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;he
 @keyframes spFloat{from{transform:translate(0,0)}to{transform:translate(30px,-34px)}}
 @keyframes spBar{from{left:-45%}to{left:100%}}
 @media (prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important;transition:none!important}.sp-pitch *{stroke-dashoffset:0}.sp-ring{display:none}}
-.fl .fr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.lnk[hidden]{display:none}
+.fl .fr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.lnk[hidden],#apk-f[hidden]{display:none}
 .inst{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:520px;margin:0 auto;z-index:900;background:#0a1233;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 32px rgba(0,0,0,.4);animation:instin .35s ease-out}
 .inst img{border-radius:10px;flex:none}.inst>div{flex:1;min-width:0;line-height:1.3}.inst small{display:block;font-size:12.5px;color:#c9d2f2;margin-top:2px}
 .inst .btn{flex:none;padding:10px 16px}.inst-x{flex:none;background:none;border:0;color:#fff;font-size:26px;line-height:1;width:34px;height:34px;cursor:pointer;opacity:.8}
@@ -511,7 +511,7 @@ nav ul::-webkit-scrollbar{display:none}
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
-<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><span class="fr"><button type="button" class="lnk" id="inst-f" hidden>Install app</button><a href="#/privacy">Privacy Policy</a></span></div></footer>
+<div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><span class="fr"><button type="button" class="lnk" id="inst-f" hidden>Install app</button><a id="apk-f" href="/k-south-league.apk" download hidden>Android app</a><a href="#/privacy">Privacy Policy</a></span></div></footer>
 
 <script>
 /* ===== Starter data: only used in demo mode (when there is no backend). With the backend running, everything comes from Turso. ===== */
@@ -1215,6 +1215,8 @@ function instBar(force){if(!instCan()||(!force&&instDismissed()))return;const ol
  const g=e.querySelector("#inst-go");if(g)g.onclick=()=>{const v=instEvt;e.remove();if(!v)return;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}}
 addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();instEvt=ev;instFooter();setTimeout(()=>instBar(false),15000)});
 addEventListener("appinstalled",()=>{instEvt=null;const b=document.querySelector(".inst");if(b)b.remove();instFooter()});
+/* Android app: after you upload the .apk next to index.html, set this to "/k-south-league.apk" (leave "" to hide the download link) */
+const APK_URL="";
 /* Privacy policy: change these two values, nothing else needs editing */
 const PRIV={email:"mattkwen@gmail.com",updated:"16 November 2026"};
 const P={
@@ -1502,6 +1504,7 @@ addEventListener("hashchange",()=>{if(/^#\//.test(location.hash))history.replace
  ann();try{await Promise.race([Promise.all([K3.ready,threeP]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
  if(/^#\//.test(location.hash))history.replaceState(null,"","/"+location.hash.slice(2));fixLinks();route(true);threeP.then(()=>{K3.cache={};if(K3.refresh)K3.refresh()});
  setTimeout(splashHide,Math.max(0,1500-performance.now()));
+ {const a=document.getElementById("apk-f");if(a&&APK_URL&&/android/i.test(navigator.userAgent)&&!standalone()){a.href=APK_URL;a.hidden=false}}
  instFooter();if(isIOS()&&!standalone())setTimeout(()=>instBar(false),15000);
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/sw.js").catch(()=>{})})();
 </script>
