@@ -1,93 +1,66 @@
-/* K South League service worker
-   Bump VERSION whenever you deploy a new index.html so phones pick it up. */
-const VERSION = "ksl-v1";
-const SHELL = "shell-" + VERSION;
-const DATA = "data-" + VERSION;
-const ASSETS = "assets-" + VERSION;
+/* K South League service worker. It lets the site install as an app and open without a connection.
+   Pages: network first (always fresh online), the saved copy when offline.
+   League data (GET /api/data only): network first, the last saved copy when offline.
+   Everything else under /api (sign-in, Fantasy, voting, admin) is never saved. */
+const VER = "ksl-v1", STATIC = VER + "-static", PAGES = VER + "-pages", DATA = VER + "-data";
+const PRECACHE = ["/manifest.webmanifest", "/three.r128.min.js", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
+const STATIC_RE = /^\/(three\.r128\.min\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-maskable-512\.png|apple-touch-icon\.png|og-image\.png)$/;
+const OFFLINE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | K South League</title></head><body style="font:16px/1.6 system-ui,sans-serif;max-width:520px;margin:64px auto;padding:0 20px"><h1>You are offline</h1><p>Connect to the internet and open K South League again.</p></body></html>';
 
-const PRECACHE = [
-  "/",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())
-  );
+const within = (p, ms) => new Promise((res, rej) => {
+  const t = setTimeout(() => rej(new Error("timeout")), ms);
+  p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); });
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => ![SHELL, DATA, ASSETS].includes(k))
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("install", e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(STATIC);
+    await Promise.all(PRECACHE.map(u => c.add(u).catch(() => {})));
+    try { const r = await fetch("/", { cache: "reload" }); if (r.ok) await (await caches.open(PAGES)).put("/", r); } catch (x) {}
+    await self.skipWaiting();
+  })());
 });
 
-async function networkFirst(request, cacheName, fallbackUrl) {
-  const cache = await caches.open(cacheName);
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (!k.startsWith(VER + "-")) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+/* network first; if a saved copy exists, give up on a slow network after `ms` and use it */
+async function networkFirst(e, req, cacheName, key, ms, accept) {
+  const c = await caches.open(cacheName), old = await c.match(key);
   try {
-    const fresh = await fetch(request);
-    if (fresh && fresh.ok) cache.put(request, fresh.clone());
-    return fresh;
-  } catch (err) {
-    const hit = (await cache.match(request)) || (fallbackUrl && (await cache.match(fallbackUrl)));
-    if (hit) return hit;
-    throw err;
+    const r = await (old ? within(fetch(req), ms) : fetch(req));
+    if (r && r.ok && (!accept || accept(r))) e.waitUntil(c.put(key, r.clone()));
+    return r;
+  } catch (x) {
+    if (old) return old;
+    throw x;
   }
 }
 
-async function staleWhileRevalidate(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const hit = await cache.match(request);
-  const refresh = fetch(request)
-    .then((res) => {
-      if (res && (res.ok || res.type === "opaque")) cache.put(request, res.clone());
-      return res;
-    })
-    .catch(() => hit);
-  return hit || refresh;
+async function cacheFirst(e, req) {
+  const c = await caches.open(STATIC), m = await c.match(req);
+  if (m) return m;
+  const r = await fetch(req);
+  if (r.ok) e.waitUntil(c.put(req, r.clone()));
+  return r;
 }
 
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return; // never touch POST/PUT (logins, saves, votes)
-
-  const url = new URL(req.url);
-
-  // Google Fonts: fast + works offline after first load
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(staleWhileRevalidate(req, ASSETS));
-    return;
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const u = new URL(req.url);
+  if (u.origin !== location.origin) return;
+  if (u.pathname === "/api/data") { e.respondWith(networkFirst(e, req, DATA, "/api/data", 6000)); return; }
+  if (u.pathname.startsWith("/api/")) return;
+  if (STATIC_RE.test(u.pathname)) { e.respondWith(cacheFirst(e, req)); return; }
+  if (req.mode === "navigate" && !/\.[a-z0-9]{2,5}$/i.test(u.pathname)) {
+    e.respondWith(
+      networkFirst(e, req, PAGES, "/", 4000, r => (r.headers.get("content-type") || "").includes("text/html"))
+        .catch(() => new Response(OFFLINE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }))
+    );
   }
-
-  // Everything else cross-origin (Google sign-in, etc.) goes straight to the network
-  if (url.origin !== self.location.origin) return;
-
-  // Digital Asset Links must always be fresh
-  if (url.pathname.startsWith("/.well-known/")) return;
-
-  // API: cache public data only. Signed-in requests (Authorization header) are never cached.
-  if (url.pathname.startsWith("/api/")) {
-    if (req.headers.has("Authorization")) return;
-    event.respondWith(networkFirst(req, DATA));
-    return;
-  }
-
-  // Page loads: network first, fall back to the cached shell when offline
-  if (req.mode === "navigate") {
-    event.respondWith(networkFirst(req, SHELL, "/"));
-    return;
-  }
-
-  // Icons, images, uploaded news photos
-  event.respondWith(staleWhileRevalidate(req, ASSETS));
 });
