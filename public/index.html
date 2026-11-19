@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if((matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)||/[?&]splash=1(&|$)/.test(location.search))document.documentElement.classList.add("sp")}catch(e){}</script>
+<script>try{var d=document.documentElement,q=/[?&]app=1(&|$)/.test(location.search);if(q)sessionStorage.setItem("ksl-app","1");if(q||sessionStorage.getItem("ksl-app")||["standalone","fullscreen","minimal-ui"].some(function(m){return matchMedia("(display-mode: "+m+")").matches})||navigator.standalone===true){d.classList.add("app");/* APP LOOK = dark. Delete the next line to follow the phone's light/dark setting instead. */d.setAttribute("data-theme","dark")}}catch(e){}</script>
 <title>K South League | Fixtures, Results, Table &amp; Fantasy in Embakasi West, Nairobi</title>
 <meta name="description" content="Fixtures, results, tables, stats and news for the K South League 7-a-side football league in Embakasi West, Nairobi. Play free Fantasy and vote for the Team of the Week.">
 <link rel="canonical" href="https://k-south-league.vercel.app/">
@@ -493,6 +494,94 @@ nav ul::-webkit-scrollbar{display:none}
 @media(max-width:400px){
   .m .s{min-width:56px;font-size:23px}
 }
+
+/* ================= APP MODE (only when opened as the installed app, or with ?app=1) ================= */
+#tabbar,#more,.ab,.at-t{display:none}
+html.app{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+html.app body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));background-image:radial-gradient(120% 50% at 50% -10%,rgba(127,212,255,.13),transparent 60%),radial-gradient(70% 40% at 105% 105%,rgba(255,90,31,.10),transparent 65%)}
+html.app .w{padding:0 16px}
+html.app footer,html.app .inst{display:none!important}
+html.app nav,html.app #tabbar,html.app .tabs,html.app button{-webkit-user-select:none;user-select:none}
+
+/* top app bar */
+html.app nav{background:rgba(10,18,51,.82);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgba(127,212,255,.16)}
+html.app nav .w{height:54px;gap:10px}
+html.app #nv{display:none}
+html.app .brand{font-size:21px;letter-spacing:.07em;gap:9px}
+html.app .brand span{display:block}
+html.app .brand .logo{width:32px;height:34px}
+html.app .at-t{display:block;margin-left:auto;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);padding:5px 11px;border-radius:99px;background:rgba(127,212,255,.12)}
+html.app .at-t:empty{display:none}
+html.app .ab{width:38px;height:38px;margin-left:-6px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;place-items:center;cursor:pointer;flex:none}
+html.app nav.deep .ab{display:grid}html.app nav.deep .brand{display:none}
+html.app .ab svg{width:22px;height:22px}
+
+/* compact banners and hero */
+html.app .pb{padding:22px 0 24px;border-radius:0 0 28px 28px}
+html.app .pb h1{font-size:clamp(38px,11vw,54px)}
+html.app .pb p{font-size:13.5px;margin-top:6px;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.app .pb::before{font-size:104px;right:-6px;bottom:-16px}
+html.app .pb::after{height:4px}
+html.app .pb .crumb{display:none}
+html.app .hero{padding:20px 0 30px}
+html.app .hero h1{font-size:clamp(40px,12vw,58px);max-width:none}
+html.app .logo.big{width:84px;transform:none}
+html.app .hg{gap:14px}
+html.app .ribbon{transform:none;margin:22px -16px 4px;font-size:20px;border-width:3px}
+html.app section{padding:26px 0 2px}
+html.app .hd{margin-bottom:14px}
+html.app .hd h2{font-size:30px}
+
+/* cards feel like app tiles */
+html.app .m,html.app .n,html.app .ts,html.app .stats div,html.app .pl{border-radius:18px}
+html.app .m{padding:13px 14px}
+html.app .tc{border-radius:22px}
+html.app .m:active,html.app .n:active,html.app .tc:active,html.app .pl:active,html.app tr[data-go]:active{transform:scale(.975);transition:transform .12s}
+html.app .tc:hover{transform:none}
+html.app button:active,html.app .btn:active{transform:scale(.96)}
+html.app .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px 4px}
+html.app .tabs::-webkit-scrollbar{display:none}
+html.app .tabs button{flex:none;white-space:nowrap}
+html.app .art{padding:22px 16px 0}
+
+/* bottom tab bar */
+html.app #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;view-transition-name:tabbar;align-items:stretch;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(8,14,42,.9);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(127,212,255,.18)}
+#tabbar a,#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;background:none;border:0;border-radius:14px;color:#8d9bd0;font:700 10.5px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;position:relative;transition:color .2s}
+#tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+#tabbar .on{color:#fff}
+#tabbar .on svg{transform:translateY(-2px) scale(1.1);stroke:var(--sky)}
+#tabbar .on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--org)}
+#tabbar .fab{flex:none;width:64px;margin-top:-22px;min-height:64px;border-radius:50%;background:linear-gradient(145deg,#ff7a3d,#ff5a1f 55%,#d93f0a);color:#fff;box-shadow:0 8px 22px rgba(255,90,31,.5),0 0 0 5px #0a1233;gap:2px}
+#tabbar .fab svg{width:25px;height:25px;stroke:#fff}
+#tabbar .fab.on svg{stroke:#fff;transform:scale(1.08)}
+#tabbar .fab.on::before{display:none}
+#tabbar .fab:active{transform:scale(.93)}
+
+/* "More" sheet */
+html.app #more{display:block;position:fixed;inset:0;z-index:950;visibility:hidden}
+html.app #more.open{visibility:visible}
+.mo-bg{position:absolute;inset:0;background:rgba(2,5,20,.62);opacity:0;transition:opacity .25s}
+#more.open .mo-bg{opacity:1}
+.mo-sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#16245f,#0a1233 70%);border-radius:26px 26px 0 0;border-top:1px solid rgba(127,212,255,.25);padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.85,.25,1);color:#fff;max-height:82vh;overflow-y:auto}
+#more.open .mo-sheet{transform:none}
+.mo-h{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.28);margin:0 auto 14px}
+.mo-t{font:800 26px "Big Shoulders Display",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 12px}
+.mo-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mo-g a{display:block;padding:14px 14px 13px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(127,212,255,.14);position:relative;overflow:hidden}
+.mo-g a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--org)}
+.mo-g a:nth-child(3n+2)::after{background:var(--sky)}.mo-g a:nth-child(3n)::after{background:#fff}
+.mo-g a:active{transform:scale(.97);background:rgba(255,255,255,.12)}
+.mo-g b{display:block;font:800 22px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.mo-g small{display:block;margin-top:4px;font-size:12px;color:#aab6e6}
+.mo-p{display:block;text-align:center;margin-top:16px;font-size:13px;color:#9aa7d6;text-decoration:underline}
+
+/* slide transitions instead of the website's fade-up */
+html.app::view-transition-old(root){animation:.2s ease both appOut}
+html.app::view-transition-new(root){animation:.34s cubic-bezier(.2,.8,.2,1) both appIn}
+html.app.novt #app{animation:appIn .34s ease both}
+@keyframes appIn{from{opacity:0;transform:translateX(26px)}}
+@keyframes appOut{to{opacity:0;transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){html.app::view-transition-old(root),html.app::view-transition-new(root){animation:none}.mo-sheet,.mo-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -506,10 +595,29 @@ nav ul::-webkit-scrollbar{display:none}
 <noscript><div style="max-width:640px;margin:0 auto;padding:28px 20px;font:16px/1.6 system-ui,sans-serif"><h1 style="font-size:26px;margin:0 0 10px">K South League</h1><p>This website needs JavaScript to show fixtures, results, tables and Fantasy. Please switch JavaScript on in your browser settings, or open this page in another browser such as Chrome.</p><p><a href="/matches">Fixtures and results</a> &middot; <a href="/table">Table</a> &middot; <a href="/news">News</a> &middot; <a href="/teams">Teams</a> &middot; <a href="/fantasy">Fantasy</a> &middot; <a href="/privacy">Privacy Policy</a></p></div></noscript>
 <div class="ann" id="ann" hidden></div>
 <nav><div class="w">
+  <button type="button" class="ab" id="ab" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a class="brand" href="#/" aria-label="K South League home"><span class="logo" role="img" aria-label="K South League crest"></span><span>K SOUTH LEAGUE</span></a>
   <ul id="nv"><li><a href="#/matches" data-r="matches">Matches</a></li><li><a href="#/gameweeks" data-r="gameweeks">Gameweeks</a></li><li><a href="#/table" data-r="table">Table</a></li><li><a href="#/stats" data-r="stats">Stats</a></li><li><a href="#/news" data-r="news">News</a></li><li><a href="#/teams" data-r="teams">Teams</a></li><li><a href="#/glory" data-r="glory">Glory</a></li><li><a href="#/champions" data-r="champions">Champions League</a></li><li><a href="#/fantasy" data-r="fantasy">Fantasy</a></li><li><a href="#/totw" data-r="totw">Team of the Week</a></li></ul>
+  <span class="at-t" id="at-t" aria-live="polite"></span>
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
+<div id="tabbar" role="navigation" aria-label="App navigation">
+ <a href="/" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7.5L21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+ <a href="/matches" data-t="matches"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Matches</span></a>
+ <a href="/fantasy" data-t="fantasy" class="fab" aria-label="Fantasy"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.5 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4 6.9 19.2l1-5.8L3.7 9.3l5.8-.8z"/></svg><span>Fantasy</span></a>
+ <a href="/table" data-t="table"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Table</span></a>
+ <button type="button" data-t="more" id="tb-more" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
+</div>
+<div id="more" aria-hidden="true"><div class="mo-bg" id="mo-bg"></div><div class="mo-sheet" role="dialog" aria-label="More sections"><div class="mo-h"></div><div class="mo-t">Explore</div><div class="mo-g">
+ <a href="/news"><b>News</b><small>Reports &amp; notices</small></a>
+ <a href="/teams"><b>Teams</b><small>Six clubs, one trophy</small></a>
+ <a href="/gameweeks"><b>Gameweeks</b><small>Round by round</small></a>
+ <a href="/stats"><b>Stats</b><small>Goals, cards, clean sheets</small></a>
+ <a href="/champions"><b>Champions League</b><small>Groups &amp; knockouts</small></a>
+ <a href="/glory"><b>Glory</b><small>Past winners</small></a>
+ <a href="/totw"><b>Team of the Week</b><small>Cast your vote</small></a>
+</div><a class="mo-p" href="/privacy">Privacy Policy</a></div></div>
+
 <footer><div class="w"><div class="fb"><span class="logo" role="img" aria-label="K South League crest"></span><div><span class="d" style="font-size:26px;color:#fff;display:block">K SOUTH LEAGUE</span>Embakasi West. Est. 2024.</div></div>
 <div><a href="#/matches">Matches</a><a href="#/gameweeks">Gameweeks</a><a href="#/table">Table</a><a href="#/stats">Stats</a><a href="#/news">News</a><a href="#/teams">Teams</a><a href="#/glory">Glory</a><a href="#/champions">Champions League</a><a href="#/fantasy">Fantasy</a><a href="#/totw">Team of the Week</a></div></div><div class="w fl"><span>&copy; K South League. All rights reserved.</span><span class="fr"><button type="button" class="lnk" id="inst-f" hidden>Install app</button><a id="apk-f" href="/k-south-league.apk" download hidden>Android app</a><a href="#/privacy">Privacy Policy</a></span></div></footer>
 
@@ -1215,9 +1323,9 @@ function instBar(force){if(!instCan()||(!force&&instDismissed()))return;const ol
  const g=e.querySelector("#inst-go");if(g)g.onclick=()=>{const v=instEvt;e.remove();if(!v)return;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}}
 addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();instEvt=ev;instFooter();setTimeout(()=>instBar(false),15000)});
 addEventListener("appinstalled",()=>{instEvt=null;const b=document.querySelector(".inst");if(b)b.remove();instFooter()});
-/* Android app: after you upload the .apk next to index.html, set this to "/k-south-league.apk" (leave "" to hide the download link) */
+/* Android app: after you upload the .apk next to index.html */
 const APK_URL="/k-south-league.apk";
-/* Privacy policy: change these two values, nothing else needs editing */
+/* Privacy policy: change these two values later, nothing else needs editing */
 const PRIV={email:"mattkwen@gmail.com",updated:"16 November 2026"};
 const P={
 privacy(){const em=`<a href="mailto:${esc(PRIV.email)}">${esc(PRIV.email)}</a>`;
@@ -1490,13 +1598,39 @@ function after(r){
    if($("#so"))$("#so").onclick=()=>{setTok(null);route(false)};adminTab()}}}
 function route(vt=true){closeStory();const [r,a0]=curPath().split("/"),a=dec(a0);
  const html=MODE==="error"&&r!=="admin"?P.down():r==="news"&&a?P.article(a):r==="team"?P.team(a):r==="player"?player(a):(P[r]||P.home)(a);const key=r==="team"||r==="player"?"teams":r;
- const apply=()=>{const y=scrollY;$("#app").innerHTML=html;document.querySelectorAll("#nv a").forEach(x=>x.classList.toggle("on",x.dataset.r===key));scrollTo(0,vt?0:y);after(r);fixLinks();seo(r,a);
+ const apply=()=>{const y=scrollY;$("#app").innerHTML=html;document.querySelectorAll("#nv a").forEach(x=>x.classList.toggle("on",x.dataset.r===key));scrollTo(0,vt?0:y);after(r);fixLinks();seo(r,a);if(window.appSync)appSync(r,a,key);
   document.querySelectorAll("tr[data-go]").forEach(tr=>tr.onclick=()=>go(tr.dataset.go))};
  if(vt&&document.startViewTransition&&!rm)document.startViewTransition(apply);else{if(vt)document.documentElement.classList.add("novt");apply()}}
 function ann(){const a=D.site.ann,e=$("#ann");if(a&&a.on&&a.text){e.hidden=false;e.innerHTML=`${esc(a.text)} ${a.label?`<a href="${esc(a.link)}">${esc(a.label)}</a>`:""}<button aria-label="Dismiss" onclick="this.parentNode.hidden=true">&times;</button>`}else e.hidden=true}
 function changed(){ann();if(curPath().split("/")[0]==="admin"&&canEdit()&&$("#ad")){adminList();return}route(false)}
 addEventListener("popstate",()=>{if(!/^#\//.test(location.hash))route(true)});
 addEventListener("hashchange",()=>{if(/^#\//.test(location.hash))history.replaceState(null,"","/"+location.hash.slice(2));route(true)});
+
+/* ===== App mode helpers (tab bar, back button, More sheet) ===== */
+(function(){
+ const root=document.documentElement;if(!root.classList.contains("app"))return;
+ /* keep the status bar dark after the splash finishes */
+ (window.__tc||[]).forEach(a=>a[1]="#0a1233");document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content","#0a1233"));
+ const TAB={home:"home",matches:"matches",gameweeks:"matches",table:"table",stats:"table",fantasy:"fantasy"};
+ const TITLE={matches:"Matches",gameweeks:"Gameweeks",table:"Table",stats:"Stats",news:"News",teams:"Teams",team:"Team",player:"Player",glory:"Glory",champions:"Champions League",fantasy:"Fantasy",totw:"Team of the Week",privacy:"Privacy",down:""};
+ const more=document.getElementById("more"),mb=document.getElementById("tb-more"),nav=document.querySelector("nav");
+ let back="teams";
+ const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
+ function setMore(o){more.classList.toggle("open",o);more.setAttribute("aria-hidden",!o);mb.setAttribute("aria-expanded",o)}
+ window.appSync=function(r,a,key){
+  const t=TAB[key]||(r==="home"||!r?"home":"more");
+  document.querySelectorAll("#tabbar [data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+  const deep=r==="team"||r==="player"||(r==="news"&&!!a);
+  nav.classList.toggle("deep",deep);back=r==="news"?"news":"teams";
+  document.getElementById("at-t").textContent=deep?(r==="news"?"Article":TITLE[r]):(TITLE[r]||"");
+  setMore(false)};
+ document.getElementById("ab").onclick=()=>{buzz();if(history.length>1)history.back();else go(back)};
+ mb.onclick=()=>{buzz();setMore(!more.classList.contains("open"))};
+ document.getElementById("mo-bg").onclick=()=>setMore(false);
+ more.addEventListener("click",e=>{if(e.target.closest("a"))setMore(false)});
+ document.getElementById("tabbar").addEventListener("click",e=>{if(e.target.closest("a"))buzz()});
+ addEventListener("keydown",e=>{if(e.key==="Escape")setMore(false)});
+})();
 /* load: real backend if it answers, otherwise demo data */
 (async()=>{try{const d=await api("GET","/data");if(!Array.isArray(d.teams))throw 0;D={teams:d.teams,fixtures:d.fixtures||[],news:d.news||[],players:d.players||[],stats:d.stats||[],glory:d.glory||[],cl:d.cl||[],site:{...DEF.site,...(d.site||{})}};MODE="live";if(TOKEN){try{await api("GET","/me")}catch(e){if(e.status===401)setTok(null)}}}
  catch(e){if(e&&(e.status>=500||(e.status==null&&/^https?:$/.test(location.protocol)))){MODE="error";D={teams:[],fixtures:[],news:[],players:[],stats:[],glory:[],cl:[],site:{}}}
