@@ -496,9 +496,9 @@ nav ul::-webkit-scrollbar{display:none}
 }
 
 /* ================= APP MODE (only when opened as the installed app, or with ?app=1) ================= */
-#tabbar,#more,.ab,.at-t{display:none}
+#tabbar,#more,.ab{display:none}
 html.app{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
-html.app body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));background-image:radial-gradient(120% 50% at 50% -10%,rgba(127,212,255,.13),transparent 60%),radial-gradient(70% 40% at 105% 105%,rgba(255,90,31,.10),transparent 65%)}
+html.app body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));background-image:radial-gradient(120% 50% at 50% -10%,rgba(127,212,255,.13),transparent 60%),radial-gradient(70% 40% at 105% 105%,rgba(255,90,31,.10),transparent 65%)}
 html.app .w{padding:0 16px}
 html.app footer,html.app .inst{display:none!important}
 html.app nav,html.app #tabbar,html.app .tabs,html.app button{-webkit-user-select:none;user-select:none}
@@ -510,10 +510,8 @@ html.app #nv{display:none}
 html.app .brand{font-size:21px;letter-spacing:.07em;gap:9px}
 html.app .brand span{display:block}
 html.app .brand .logo{width:32px;height:34px}
-html.app .at-t{display:block;margin-left:auto;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);padding:5px 11px;border-radius:99px;background:rgba(127,212,255,.12)}
-html.app .at-t:empty{display:none}
 html.app .ab{width:38px;height:38px;margin-left:-6px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;place-items:center;cursor:pointer;flex:none}
-html.app nav.deep .ab{display:grid}html.app nav.deep .brand{display:none}
+html.app nav.deep .ab{display:grid}
 html.app .ab svg{width:22px;height:22px}
 
 /* compact banners and hero */
@@ -539,20 +537,20 @@ html.app .tc{border-radius:22px}
 html.app .m:active,html.app .n:active,html.app .tc:active,html.app .pl:active,html.app tr[data-go]:active{transform:scale(.975);transition:transform .12s}
 html.app .tc:hover{transform:none}
 html.app button:active,html.app .btn:active{transform:scale(.96)}
-html.app .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px 4px}
-html.app .tabs::-webkit-scrollbar{display:none}
-html.app .tabs button{flex:none;white-space:nowrap}
+html.app .tabs{gap:8px}
+html.app .tabs button{flex:1 1 auto;padding:11px 14px;min-height:44px}
+html.app .tabs select{flex:1 1 100%;margin:0;min-height:46px;width:100%;padding:0 14px;border-radius:16px}
 html.app .art{padding:22px 16px 0}
 
 /* bottom tab bar */
-html.app #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;view-transition-name:tabbar;align-items:stretch;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(8,14,42,.9);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(127,212,255,.18)}
-#tabbar a,#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;background:none;border:0;border-radius:14px;color:#8d9bd0;font:700 10.5px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;position:relative;transition:color .2s}
-#tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+html.app #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;view-transition-name:tabbar;align-items:stretch;justify-content:space-around;padding:10px 8px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(8,14,42,.92);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(127,212,255,.18)}
+#tabbar a,#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:66px;background:none;border:0;border-radius:16px;color:#8d9bd0;font:700 12.5px/1 Archivo,system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;position:relative;transition:color .2s}
+#tabbar svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
 #tabbar .on{color:#fff}
 #tabbar .on svg{transform:translateY(-2px) scale(1.1);stroke:var(--sky)}
-#tabbar .on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--org)}
-#tabbar .fab{flex:none;width:64px;margin-top:-22px;min-height:64px;border-radius:50%;background:linear-gradient(145deg,#ff7a3d,#ff5a1f 55%,#d93f0a);color:#fff;box-shadow:0 8px 22px rgba(255,90,31,.5),0 0 0 5px #0a1233;gap:2px}
-#tabbar .fab svg{width:25px;height:25px;stroke:#fff}
+#tabbar .on::before{content:"";position:absolute;top:-11px;width:34px;height:4px;border-radius:0 0 5px 5px;background:var(--org)}
+#tabbar .fab{flex:none;width:82px;height:82px;align-self:flex-start;margin-top:-34px;min-height:82px;border-radius:50%;background:linear-gradient(145deg,#ff7a3d,#ff5a1f 55%,#d93f0a);color:#fff;box-shadow:0 8px 22px rgba(255,90,31,.5),0 0 0 7px #0a1233;gap:4px}
+#tabbar .fab svg{width:32px;height:32px;stroke:#fff}
 #tabbar .fab.on svg{stroke:#fff;transform:scale(1.08)}
 #tabbar .fab.on::before{display:none}
 #tabbar .fab:active{transform:scale(.93)}
@@ -562,7 +560,7 @@ html.app #more{display:block;position:fixed;inset:0;z-index:950;visibility:hidde
 html.app #more.open{visibility:visible}
 .mo-bg{position:absolute;inset:0;background:rgba(2,5,20,.62);opacity:0;transition:opacity .25s}
 #more.open .mo-bg{opacity:1}
-.mo-sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#16245f,#0a1233 70%);border-radius:26px 26px 0 0;border-top:1px solid rgba(127,212,255,.25);padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.85,.25,1);color:#fff;max-height:82vh;overflow-y:auto}
+.mo-sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,#16245f,#0a1233 70%);border-radius:26px 26px 0 0;border-top:1px solid rgba(127,212,255,.25);padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.85,.25,1);color:#fff;max-height:82vh;overflow-y:auto}
 #more.open .mo-sheet{transform:none}
 .mo-h{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.28);margin:0 auto 14px}
 .mo-t{font:800 26px "Big Shoulders Display",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 2px 12px}
@@ -582,6 +580,73 @@ html.app.novt #app{animation:appIn .34s ease both}
 @keyframes appIn{from{opacity:0;transform:translateX(26px)}}
 @keyframes appOut{to{opacity:0;transform:translateX(-14px)}}
 @media (prefers-reduced-motion:reduce){html.app::view-transition-old(root),html.app::view-transition-new(root){animation:none}.mo-sheet,.mo-bg{transition:none}}
+
+/* ===== app v2: fit, density, splash ===== */
+html.app body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' fill='none' stroke='%23fff' stroke-width='3'%3E%3Crect x='24' y='24' width='352' height='752' rx='10'/%3E%3Cpath d='M24 400h352'/%3E%3Ccircle cx='200' cy='400' r='84'/%3E%3Ccircle cx='200' cy='400' r='5' fill='%23fff'/%3E%3Cpath d='M110 24v110h180V24M110 776V666h180v110'/%3E%3C/svg%3E") center/cover no-repeat}
+html.app #app{min-height:calc(100svh - 150px)}
+html.app .clw,html.app .thw{min-height:calc(100svh - 300px);padding-bottom:28px}
+html.app main.w>section:first-child{padding-top:20px}
+
+/* match rows: crest on top, name under it, so names never get squeezed */
+html.app .m{grid-template-columns:1fr auto 1fr;gap:6px;padding:14px 10px;align-items:start}
+html.app .m .s{align-self:start;margin-top:6px}
+html.app .m .t{flex-direction:column;gap:7px;min-width:0;text-align:center;font-size:14.5px;line-height:1.15;justify-content:flex-start}
+html.app .m .t:last-child{flex-direction:column-reverse;justify-content:flex-start;text-align:center}
+html.app .m .cr{width:38px;height:38px}
+html.app .m .s{min-width:62px;font-size:27px}
+html.app .m .s small{font-size:11px;max-width:92px;margin:2px auto 0;line-height:1.2}
+
+/* gameweek + stat tiles */
+html.app .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+html.app .stats div{padding:10px 4px}
+html.app .stats b{font-size:32px}
+html.app .stats span{font-size:12px}
+html.app .wkbar{gap:8px}
+
+/* fantasy */
+html.app .fhero{padding:14px 16px;gap:12px;border-left-width:6px}
+html.app .fhero h2{font-size:30px}
+html.app .fbar{grid-template-columns:1fr 1fr;gap:8px}
+html.app .fbar b{font-size:26px}
+html.app .ftri{gap:8px}
+html.app .ft{padding:14px 8px}
+html.app .ft b{font-size:44px}
+html.app .ft.mid b{font-size:62px}
+html.app .fcard{padding:14px 14px;gap:12px}
+html.app .fcard b{font-size:26px}
+html.app .fact{grid-template-columns:1fr}
+html.app .pitch2{padding:20px 4px 14px;gap:14px}
+html.app .pr{gap:clamp(4px,2.2vw,18px)}
+html.app .jy{width:clamp(58px,19vw,84px)}
+html.app .fsel{padding:10px 12px}
+
+
+/* league table fits the screen: P W D L GD Pts */
+html.app .ts:has(th:nth-child(11)) table{min-width:0;font-size:14px}
+html.app .ts:has(th:nth-child(11)) :is(th,td){padding:11px 3px}
+html.app .ts:has(th:nth-child(11)) td:first-child{font-size:18px;padding-left:6px;width:34px}
+html.app .ts:has(th:nth-child(11)) .tm{gap:8px;min-width:0;line-height:1.15}
+html.app .ts:has(th:nth-child(11)) .tm .cr{width:26px;height:26px}
+@media(max-width:430px){html.app .ts:has(th:nth-child(11)) :is(th,td):is(:nth-child(7),:nth-child(8),:nth-child(11)){display:none}}
+
+/* home quick links */
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0 2px}
+.qa a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line);font:700 11.5px/1.15 Archivo,system-ui,sans-serif;text-align:center;min-width:0}
+.qa a:active{transform:scale(.95)}
+.qa i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,90,31,.28),rgba(255,90,31,.08));color:#ffb391}
+.qa a:nth-child(even) i{background:linear-gradient(145deg,rgba(127,212,255,.3),rgba(127,212,255,.08));color:var(--sky)}
+.qa svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* splash: fit any phone */
+#splash{padding:0 18px 7vh}
+.sp-crest{width:min(168px,42vw);height:min(174px,43.5vw)}
+.sp-ring{width:min(230px,58vw);height:min(230px,58vw);margin:calc(min(230px,58vw)/-2) 0 0 calc(min(230px,58vw)/-2)}
+.sp-t{font-size:clamp(22px,7.6vw,30px);letter-spacing:.15em;padding:0 0 0 .15em;white-space:nowrap;margin-top:min(30px,4vh)}
+.sp-s{font-size:clamp(10px,3.1vw,12px);letter-spacing:.17em}
+.sp-bar{margin-top:min(36px,5vh)}
+.sp-pitch *{stroke-dasharray:1;stroke-dashoffset:1}
+.sp-pitch circle[r="4"]{stroke-dasharray:none;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.sp-pitch *{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -592,13 +657,15 @@ html.app.novt #app{animation:appIn .34s ease both}
  <div class="sp-t">K South League</div><div class="sp-s">Embakasi West &middot; Est. 2024</div><div class="sp-bar" aria-hidden="true"></div>
 </div>
 <script>(function(){var s=document.getElementById("splash"),l=document.querySelector('link[rel="icon"]'),i=s&&s.querySelector("img");if(l&&i)i.src=l.href;if(document.documentElement.classList.contains("sp")){window.__tc=[];document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){window.__tc.push([m,m.getAttribute("content")]);m.setAttribute("content","#0a1233")})}})()</script>
+<script>(function(){try{var s=document.querySelector(".sp-pitch");if(!s)return;var W=400,H=Math.round(400*innerHeight/innerWidth);if(!isFinite(H)||H<300)return;var m=26,cx=W/2,cy=(function(){var c=document.querySelector(".sp-crest"),r=c&&c.getBoundingClientRect();return r&&r.height?Math.round((r.top+r.height/2)*400/innerWidth):Math.round(H*.4)})(),bw=Math.round(W*.52),ph=Math.round(H*.13),sh=Math.round(ph*.42),sw=Math.round(bw*.5),a=' pathLength="1"';
+s.setAttribute("viewBox","0 0 "+W+" "+H);s.setAttribute("preserveAspectRatio","xMidYMid slice");
+s.innerHTML='<rect x="'+m+'" y="'+m+'" width="'+(W-2*m)+'" height="'+(H-2*m)+'" rx="8"'+a+'/><line x1="'+m+'" y1="'+cy+'" x2="'+(W-m)+'" y2="'+cy+'"'+a+'/><circle cx="'+cx+'" cy="'+cy+'" r="70"'+a+'/><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#fff"/><rect x="'+(cx-bw/2)+'" y="'+m+'" width="'+bw+'" height="'+ph+'"'+a+'/><rect x="'+(cx-sw/2)+'" y="'+m+'" width="'+sw+'" height="'+sh+'"'+a+'/><rect x="'+(cx-bw/2)+'" y="'+(H-m-ph)+'" width="'+bw+'" height="'+ph+'"'+a+'/><rect x="'+(cx-sw/2)+'" y="'+(H-m-sh)+'" width="'+sw+'" height="'+sh+'"'+a+'/>'}catch(e){}})()</script>
 <noscript><div style="max-width:640px;margin:0 auto;padding:28px 20px;font:16px/1.6 system-ui,sans-serif"><h1 style="font-size:26px;margin:0 0 10px">K South League</h1><p>This website needs JavaScript to show fixtures, results, tables and Fantasy. Please switch JavaScript on in your browser settings, or open this page in another browser such as Chrome.</p><p><a href="/matches">Fixtures and results</a> &middot; <a href="/table">Table</a> &middot; <a href="/news">News</a> &middot; <a href="/teams">Teams</a> &middot; <a href="/fantasy">Fantasy</a> &middot; <a href="/privacy">Privacy Policy</a></p></div></noscript>
 <div class="ann" id="ann" hidden></div>
 <nav><div class="w">
   <button type="button" class="ab" id="ab" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a class="brand" href="#/" aria-label="K South League home"><span class="logo" role="img" aria-label="K South League crest"></span><span>K SOUTH LEAGUE</span></a>
   <ul id="nv"><li><a href="#/matches" data-r="matches">Matches</a></li><li><a href="#/gameweeks" data-r="gameweeks">Gameweeks</a></li><li><a href="#/table" data-r="table">Table</a></li><li><a href="#/stats" data-r="stats">Stats</a></li><li><a href="#/news" data-r="news">News</a></li><li><a href="#/teams" data-r="teams">Teams</a></li><li><a href="#/glory" data-r="glory">Glory</a></li><li><a href="#/champions" data-r="champions">Champions League</a></li><li><a href="#/fantasy" data-r="fantasy">Fantasy</a></li><li><a href="#/totw" data-r="totw">Team of the Week</a></li></ul>
-  <span class="at-t" id="at-t" aria-live="polite"></span>
 </div></nav>
 <div id="app"><div class="w" style="padding:90px 20px;color:var(--mut)">Loading...</div></div>
 <div id="tabbar" role="navigation" aria-label="App navigation">
@@ -1612,7 +1679,6 @@ addEventListener("hashchange",()=>{if(/^#\//.test(location.hash))history.replace
  /* keep the status bar dark after the splash finishes */
  (window.__tc||[]).forEach(a=>a[1]="#0a1233");document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content","#0a1233"));
  const TAB={home:"home",matches:"matches",gameweeks:"matches",table:"table",stats:"table",fantasy:"fantasy"};
- const TITLE={matches:"Matches",gameweeks:"Gameweeks",table:"Table",stats:"Stats",news:"News",teams:"Teams",team:"Team",player:"Player",glory:"Glory",champions:"Champions League",fantasy:"Fantasy",totw:"Team of the Week",privacy:"Privacy",down:""};
  const more=document.getElementById("more"),mb=document.getElementById("tb-more"),nav=document.querySelector("nav");
  let back="teams";
  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
@@ -1622,7 +1688,7 @@ addEventListener("hashchange",()=>{if(/^#\//.test(location.hash))history.replace
   document.querySelectorAll("#tabbar [data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
   const deep=r==="team"||r==="player"||(r==="news"&&!!a);
   nav.classList.toggle("deep",deep);back=r==="news"?"news":"teams";
-  document.getElementById("at-t").textContent=deep?(r==="news"?"Article":TITLE[r]):(TITLE[r]||"");
+  if(r==="home"){const mn=document.querySelector("#app main.w");if(mn&&!mn.querySelector(".qa"))mn.insertAdjacentHTML("afterbegin",'<div class="qa">'+[["/matches","Matches",'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],["/table","Table",'<path d="M5 20V11M12 20V4M19 20v-7"/>'],["/stats","Stats",'<circle cx="12" cy="12" r="8"/><path d="M12 12V4.5M12 12l5.5 4"/>'],["/news","News",'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>'],["/teams","Teams",'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>'],["/gameweeks","Gameweeks",'<path d="M6 21V4M6 5h11l-2 4 2 4H6"/>'],["/glory","Glory",'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v2a3 3 0 003 3M16 6h3v2a3 3 0 01-3 3M12 13v4M9 20h6"/>'],["/totw","Team of the Week",'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.6 3L12 14.2 9.3 15.7l.6-3-2.2-2.1 3-.4z"/>']].map(function(q){return '<a href="'+q[0]+'"><i><svg viewBox="0 0 24 24">'+q[2]+'</svg></i>'+q[1]+'</a>'}).join("")+'</div>')}
   setMore(false)};
  document.getElementById("ab").onclick=()=>{buzz();if(history.length>1)history.back();else go(back)};
  mb.onclick=()=>{buzz();setMore(!more.classList.contains("open"))};
