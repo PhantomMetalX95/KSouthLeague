@@ -6,6 +6,9 @@ lowers the music while the voice is speaking.
     music = ambient(seconds=120, sr=24000)
     final = mix_under(voice_array, music, sr=24000)
 """
+#importing copywrited music, won't need this
+
+
 import numpy as np
 
 CHORDS = [(57, 60, 64, 67), (53, 57, 60, 64), (48, 55, 60, 64), (55, 59, 62, 66)]  # Am7, Fmaj7, C(add9-ish), G6: slow and warm

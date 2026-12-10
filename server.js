@@ -8,18 +8,18 @@ import { registerTotw, initTotw } from "./totw.js";
 import { init, readAll, clean, upsert, remove, saveSite, cascade, saveMatchStats, TABLES } from "./db.js";
 
 const app = express();
-const PASS = process.env.ADMIN_PASSWORD || "";
+const PASS = process.env.ADMIN_PASSWORD || "";        /*stored on vercel .env uncangeable variables */
 const SECRET = process.env.SESSION_SECRET || PASS;
 const DAY = 24 * 3600 * 1000;
 /* refuse to unlock admin with a missing, short or placeholder password */
-const WEAK = !PASS || PASS.length < 8 || PASS === "change-me-to-something-long";
+const WEAK = !PASS || PASS.length < 8 || PASS === "change-me-to-something-long";      /*stored on vercel .env uncangeable variables */
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
 app.disable("x-powered-by");
 app.use("/api/news", express.json({ limit: "1mb" })); /* news posts can carry a photo */
 app.use(express.json({ limit: "100kb" }));
 
-/* --- admin auth: password -> signed 7-day token --- */
+
 const sign = (exp) => crypto.createHmac("sha256", SECRET).update(String(exp)).digest("hex");
 const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const tries = new Map();

@@ -13,7 +13,7 @@ library of broadcast-style transitions:
 
 SETUP        pip install numpy scipy pillow       (ffmpeg on PATH; fonts download automatically)
 RUN          python ksl_gameweek_video.py                     -> gameweek-2.mp4
-             python ksl_gameweek_video.py --music track.mp3   use your own music instead of the built-in bed
+             python ksl_gameweek_video.py --music track.mp3   
              python ksl_gameweek_video.py --no-audio
              python ksl_gameweek_video.py --stills 2,8,14     save PNGs at those seconds (fast look check)
              python ksl_gameweek_video.py --range 9,18        render only that slice (fast transition check)
@@ -39,9 +39,9 @@ ROOT = Path(__file__).resolve().parent
 W, H, FPS = 1080, 1920, 30
 SR = 48000
 
-# ============================================================================
+# 
 # CONFIG - edit this block each gameweek
-# ============================================================================
+# 
 GAMEWEEK = 3
 DATE_SHORT = "SUN 1 NOV 2026"
 SITE = "K-SOUTH-LEAGUE.VERCEL.APP"
