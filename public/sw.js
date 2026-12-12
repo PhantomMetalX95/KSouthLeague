@@ -2,7 +2,7 @@
    Pages: network first (always fresh online), the saved copy when offline.
    League data (GET /api/data only): network first, the last saved copy when offline.
    Everything else under /api (sign-in, Fantasy, voting, admin) is never saved. */
-const VER = "ksl-v1", STATIC = VER + "-static", PAGES = VER + "-pages", DATA = VER + "-data";
+const VER = "ksl-v2", STATIC = VER + "-static", PAGES = VER + "-pages", DATA = VER + "-data";
 const PRECACHE = ["/manifest.webmanifest", "/three.r128.min.js", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 const STATIC_RE = /^\/(three\.r128\.min\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-maskable-512\.png|apple-touch-icon\.png|og-image\.png)$/;
 const OFFLINE = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | K South League</title></head><body style="font:16px/1.6 system-ui,sans-serif;max-width:520px;margin:64px auto;padding:0 20px"><h1>You are offline</h1><p>Connect to the internet and open K South League again.</p></body></html>';

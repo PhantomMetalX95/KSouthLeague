@@ -1385,18 +1385,20 @@ const INST_K="ksl_inst_x";let instEvt=null;
 const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const instDismissed=()=>{try{return Date.now()-(+localStorage.getItem(INST_K)||0)<14*864e5}catch(e){return false}};
-const instCan=()=>!standalone()&&(!!instEvt||isIOS());
-function instFooter(){const b=document.getElementById("inst-f");if(!b)return;b.hidden=!instCan();b.onclick=()=>{if(instEvt){const v=instEvt;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}else instBar(true)}}
+const isAndroid=()=>/android/i.test(navigator.userAgent);
+const getAppAndroid=()=>{const a=document.createElement("a");a.href=APK_URL;a.download="k-south-league.apk";document.body.appendChild(a);a.click();a.remove()};
+const instCan=()=>!standalone()&&(isAndroid()||!!instEvt||isIOS());
+function instFooter(){const b=document.getElementById("inst-f");if(!b)return;b.hidden=!instCan();b.onclick=()=>{if(isAndroid()){getAppAndroid();return}if(instEvt){const v=instEvt;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}else instBar(true)}}
 function instBar(force){if(!instCan()||(!force&&instDismissed()))return;const old=document.querySelector(".inst");if(old){if(!force)return;old.remove()}
- const ios=!instEvt,e=document.createElement("div");e.className="inst";e.setAttribute("role","region");e.setAttribute("aria-label","Install the app");
- e.innerHTML=`<img src="/icon-192.png" alt="" width="44" height="44"><div><b>Install K South League</b><small>${ios?"Tap the Share button, then &ldquo;Add to Home Screen&rdquo;.":"Add it to your home screen for quick access, even on a weak connection."}</small></div>${ios?"":'<button type="button" class="btn" id="inst-go">Install</button>'}<button type="button" class="inst-x" aria-label="Dismiss">&times;</button>`;
+ const and=isAndroid(),ios=!and&&!instEvt,e=document.createElement("div");e.className="inst";e.setAttribute("role","region");e.setAttribute("aria-label","Install the app");
+ e.innerHTML=`<img src="/icon-192.png" alt="" width="44" height="44"><div><b>Install K South League</b><small>${ios?"Tap the Share button, then &ldquo;Add to Home Screen&rdquo;.":and?"Download the app for the best experience.":"Add it to your home screen for quick access, even on a weak connection."}</small></div>${ios?"":'<button type="button" class="btn" id="inst-go">Install</button>'}<button type="button" class="inst-x" aria-label="Dismiss">&times;</button>`;
  document.body.appendChild(e);
  e.querySelector(".inst-x").onclick=()=>{try{localStorage.setItem(INST_K,String(Date.now()))}catch(x){}e.remove()};
- const g=e.querySelector("#inst-go");if(g)g.onclick=()=>{const v=instEvt;e.remove();if(!v)return;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}}
+ const g=e.querySelector("#inst-go");if(g)g.onclick=()=>{if(and){e.remove();getAppAndroid();return}const v=instEvt;e.remove();if(!v)return;v.prompt();Promise.resolve(v.userChoice).catch(()=>{}).then(()=>{instEvt=null;instFooter()})}}
 addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();instEvt=ev;instFooter();setTimeout(()=>instBar(false),15000)});
 addEventListener("appinstalled",()=>{instEvt=null;const b=document.querySelector(".inst");if(b)b.remove();instFooter()});
 /* Android app: after you upload the .apk next to index.html */
-const APK_URL="/k-south-league.apk";
+const APK_URL="https://github.com/PhantomMetalX95/KSouthLeague/releases/latest/download/k-south-league.apk";
 const getApp=()=>standalone()?"":`<section class="getapp"><div><h2>Get the app</h2><p>Fixtures, tables, Fantasy and the 3D kits in your pocket. Free to download.</p><div class="gab"><a class="btn" href="${esc(APK_URL)}" download>Download for Android</a><button type="button" class="btn o" id="inst-h" ${isIOS()?"":"hidden"}>Install on iPhone</button></div><small>Android: open the file once it downloads and allow installs from your browser if asked. iPhone: tap Share, then Add to Home Screen.</small></div><img src="/icon-192.png" alt="" width="96" height="96"></section>`;
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#inst-h"))instBar(true)});
 /* Privacy policy: change these two values later, nothing else needs editing */
