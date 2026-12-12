@@ -79,6 +79,11 @@ nav li a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;he
 @keyframes mv{to{transform:translateX(-50%)}}
 .promo{margin:44px 0 0;border-radius:16px;overflow:hidden;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.4fr 1fr}
 .promo>div{padding:34px}.promo h2{font-size:clamp(34px,5vw,54px)}.promo p{color:#d3dbf7;margin:10px 0 18px}
+.getapp{margin:28px 0 0;border-radius:16px;background:linear-gradient(135deg,#1236a8,#0877d8 60%,#14cdee);color:#fff;padding:28px 32px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+.getapp h2{font-size:clamp(30px,4.4vw,46px);color:#fff}.getapp p{color:#e6f4ff;margin:8px 0 16px;max-width:46ch}.gab{display:flex;gap:10px;flex-wrap:wrap}
+.getapp .btn.o{background:transparent;color:#fff;border-color:#fff}.getapp small{display:block;margin-top:12px;color:#d5ecff;max-width:52ch}
+.getapp img{border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.28);flex:none}
+@media(max-width:700px){.getapp{padding:22px 20px}.getapp img{display:none}}html.app .getapp{display:none}
 .promo aside{background:repeating-linear-gradient(-45deg,var(--org) 0 22px,#ff7a45 22px 44px);display:grid;place-items:center;font:900 90px "Big Shoulders Display",sans-serif;color:var(--ink)}
 @media(max-width:700px){.promo{grid-template-columns:1fr}.promo aside{height:90px}}
 .btn{display:inline-block;background:var(--org);color:#fff;font-weight:700;padding:11px 20px;border-radius:99px;border:0;cursor:pointer}
@@ -1392,6 +1397,8 @@ addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();instEvt=ev;instF
 addEventListener("appinstalled",()=>{instEvt=null;const b=document.querySelector(".inst");if(b)b.remove();instFooter()});
 /* Android app: after you upload the .apk next to index.html */
 const APK_URL="/k-south-league.apk";
+const getApp=()=>standalone()?"":`<section class="getapp"><div><h2>Get the app</h2><p>Fixtures, tables, Fantasy and the 3D kits in your pocket. Free to download.</p><div class="gab"><a class="btn" href="${esc(APK_URL)}" download>Download for Android</a><button type="button" class="btn o" id="inst-h" ${isIOS()?"":"hidden"}>Install on iPhone</button></div><small>Android: open the file once it downloads and allow installs from your browser if asked. iPhone: tap Share, then Add to Home Screen.</small></div><img src="/icon-192.png" alt="" width="96" height="96"></section>`;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#inst-h"))instBar(true)});
 /* Privacy policy: change these two values later, nothing else needs editing */
 const PRIV={email:"mattkwen@gmail.com",updated:"16 November 2026"};
 const P={
@@ -1454,7 +1461,7 @@ home(){const up=upcoming(),nd=up[0]?.date,S=standings(),pr=D.site.promo;
 <main class="w">${storiesRow()}<section><div class="hd"><h2>Top of the table</h2><a href="#/table">Full table</a></div>${tableHTML(S.slice(0,3))}</section>
 <section><div class="hd"><h2>Latest news</h2><a href="#/news">All news</a></div><div class="news">${newsList().slice(0,3).map(n=>ncard(n)).join("")||'<p class="hint">No news yet.</p>'}</div></section>
 ${pr&&pr.on?`<div class="promo"><div><h2>${esc(pr.title)}</h2><p>${esc(pr.text)}</p><a class="btn" href="${esc(pr.link)}">${esc(pr.label)}</a></div><aside>${esc(pr.big)}</aside></div>`:""}
-${twHome()}<section><div class="hd"><h2>Teams</h2><a href="#/teams">All teams</a></div><div class="teams">${teams().map(teamCard).join("")}</div></section></main>`},
+${getApp()}${twHome()}<section><div class="hd"><h2>Teams</h2><a href="#/teams">All teams</a></div><div class="teams">${teams().map(teamCard).join("")}</div></section></main>`},
 matches(){return banner("MD","Matches","Every fixture and result, newest first.")+`<main class="w"><section><div class="tabs"><button role="tab" data-v="fx" aria-selected="${MV==="fx"}">Fixtures</button><button role="tab" data-v="rs" aria-selected="${MV==="rs"}">Results</button><select id="tf" aria-label="Filter by team"><option value="">All teams</option>${teams().map(t=>`<option value="${esc(t.id)}" ${MF===t.id?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div><p style="margin:0 0 14px">${waBtn("","matches","Share on WhatsApp","wam")}</p><div class="list" id="ml"></div></section></main>`},
 table(){return banner("PTS","Table","Three points for a win, one for a draw. Tap a team to open it.")+`<main class="w"><section><div class="cols"><div>${tableHTML(standings())}<p class="key">Orange marker: top two.</p><p style="margin-top:12px">${waBtn(shareTable(),"table","Share table on WhatsApp")}</p></div><div>${lbCard("Top scorers",topP("g"))}<p style="margin-top:12px"><a class="btn o" href="#/stats">All stats</a></p></div></div></section></main>`},
 news(){const a=newsList();return banner("NEWS","News","Reports, notices and league updates.")+`<main class="w"><section><div class="news">${a.length?ncard(a[0],true)+a.slice(1).map(n=>ncard(n)).join(""):'<p class="hint">No news yet.</p>'}</div></section></main>`},
@@ -1704,7 +1711,7 @@ addEventListener("hashchange",()=>{if(/^#\//.test(location.hash))history.replace
  ann();try{await Promise.race([Promise.all([K3.ready,threeP]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
  if(/^#\//.test(location.hash))history.replaceState(null,"","/"+location.hash.slice(2));fixLinks();route(true);threeP.then(()=>{K3.cache={};if(K3.refresh)K3.refresh()});
  setTimeout(splashHide,Math.max(0,1500-performance.now()));
- {const a=document.getElementById("apk-f");if(a&&APK_URL&&/android/i.test(navigator.userAgent)&&!standalone()){a.href=APK_URL;a.hidden=false}}
+ {const a=document.getElementById("apk-f");if(a&&APK_URL&&!isIOS()&&!standalone()){a.href=APK_URL;a.hidden=false}}
  instFooter();if(isIOS()&&!standalone())setTimeout(()=>instBar(false),15000);
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/sw.js").catch(()=>{})})();
 </script>

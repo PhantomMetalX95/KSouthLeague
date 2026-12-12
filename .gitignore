@@ -9,3 +9,5 @@ video/kokoro-env/
 **/site-packages/
 __pycache__/
 *.pyc
+
+public/*.apk

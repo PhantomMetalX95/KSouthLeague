@@ -17,6 +17,7 @@
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
     "google-auth-library": "^11.2.0",
+    "gradlew": "^0.0.1-security",
     "numpy": "^0.0.1"
   }
 }
